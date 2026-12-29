@@ -1,0 +1,617 @@
+Delivered-To: john.smith@gmail.com
+Received: by 2002:ad5:4ad0:0:b0:424:6c9d:9c2c with SMTP id n16csp6311910imw;
+        Wed, 25 Nov 2026 12:02:29 -0800 (PST)
+X-Received: by 2002:a05:622a:5c05:b0:535:a5fc:3b58 with SMTP id d75a77b69052e-55d76b336cemr360677231cf.68.1795636949576;
+        Wed, 25 Nov 2026 12:02:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795636949; cv=none;
+        d=google.com; s=arc-20260327;
+        b=qPJ1PBk2SNGAAxw4SkPVk0EICtvTCCGiiTlfrX5/T90hTvZbQNgAe1rxc23S7HR5n8
+         ZU3Bm9TGiBaMqaV1muJDEChFXCQuyWGNIAK0WHoM0TLl+aRGsEAJT9J+RZKISBSlQXCd
+         nyBvH5DBurhDj7VKYYbc0Ci/tmw4BJyh+KRH0XxBMs08q6OJZg+42aWtgOpY8iFhfye9
+         VsfCN5/Rv1EspdcIdErjwnTRzpzSt+KKVwgD2Wi52MhzXMqHkf2CjjLaxff2gqm+m2s1
+         kluFV/bzrQ4u5pTemsPjstCHBNsJkLbFNEQHtGTOegVtaTC5QZ13AJ0LNw7PL+V8XPsL
+         sTvg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=feedback-id:message-id:reply-to:mime-version:list-help:date:subject
+         :to:from:dkim-signature:dkim-signature;
+        bh=a6HgXV3JkdRFBGzaIgDLsoORZCFvzlqDNGoPaGuBfa0=;
+        fh=kUgQR5HZjENQGHmNwBM9sEIJZMTyoSZRSHjd9FPbtcA=;
+        b=Deo2M9ssGRr2Ky6bLGExQyxBCaZTgNupLjnPg7olwabvyc/wsk+NEHKPUpH8+tVCBY
+         cUXUIuMx0rCQou2RO3M+zHa/GQauEEVNjFDRCQsNHvT1Nb9VuLZ8C8nDnUY37l1hGRcQ
+         UeN5DDBuNGKn1B1qBvBEd1Rih31kMq0b8ZAoo5sYRXUyobaJqRyocoQ1SfZ3G+DrH0ie
+         zIAuL2EzT/ulSNm40g1Uh4yGsSLnnFJb1L3oJkPyr0gDD/dr1J678tnrzkufufhYqCLj
+         2JnQ1hSt9iBC8jrX93LvW4lRWnsGegmD9A4TP9oGygFNKA03bZMs7zgKl1F+DfMSRWun
+         3o2A==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@email.sunrun.com header.s=11dkim1 header.b="53Dkg/8g";
+       dkim=pass header.i=@s11.y.mc.salesforce.com header.s=fbldkim11 header.b=ifP1qtZR;
+       spf=pass (google.com: domain of bounce-ghup6vclx5vereeaorptm6gnr4.110069@bounce.email.sunrun.com designates 13.111.207.176 as permitted sender) smtp.mailfrom=bounce-GHUP6VCLX5VEREEAORPTM6GNR4.110069@bounce.email.sunrun.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=email.sunrun.com
+Return-Path: <bounce-GHUP6VCLX5VEREEAORPTM6GNR4.110069@bounce.email.sunrun.com>
+Received: from mta.email.sunrun.com (mta.email.sunrun.com. [13.111.207.176])
+        by mx.google.com with ESMTPS id d75a77b69052e-55d78a29cf2si181270171cf.312.2026.11.25.12.02.29
+        for <john.smith@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 25 Nov 2026 12:02:29 -0800 (PST)
+Received-SPF: pass (google.com: domain of bounce-ghup6vclx5vereeaorptm6gnr4.110069@bounce.email.sunrun.com designates 13.111.207.176 as permitted sender) client-ip=13.111.207.176;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@email.sunrun.com header.s=11dkim1 header.b="53Dkg/8g";
+       dkim=pass header.i=@s11.y.mc.salesforce.com header.s=fbldkim11 header.b=ifP1qtZR;
+       spf=pass (google.com: domain of bounce-ghup6vclx5vereeaorptm6gnr4.110069@bounce.email.sunrun.com designates 13.111.207.176 as permitted sender) smtp.mailfrom=bounce-GHUP6VCLX5VEREEAORPTM6GNR4.110069@bounce.email.sunrun.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=email.sunrun.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=11dkim1; d=email.sunrun.com;
+ h=From:To:Subject:Date:List-Help:MIME-Version:Reply-To:Message-ID:Content-Type;
+ i=no-reply@email.sunrun.com;
+ bh=a6HgXV3JkdRFBGzaIgDLsoORZCFvzlqDNGoPaGuBfa0=;
+ b=53Dkg/8g47Cgo3BwGxK2JmeZO7tupcIYRJcPnQK1N3MrrimNww6w5QEKw0tF8IUSwcRRF+3vax2M
+   8c+j9/6HrMCOapRS4jDVTCRVlo6ATn/oS1MQZrR7ikiFfbUc3uK2MGppHgiFAGolnCuTMhfhb8iL
+   kVxsih6BNhTaI1vpNFJU+giEwkD9TdWqIQ+JIBdmoxjG2Wed01Br/Ew3nxUFufRaFMKdBrgljbH6
+   bv8pR0ftW/lYZSZnzywBkJGo1fS0DNoYlBtWyPk8rdjaiuG3iIcfAIQ8muG0327S34jbUnvnQCtw
+   u67/zqt+hSgn9dmeYWmxz6MsPhBnAVa1W6AUfA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=fbldkim11; d=s11.y.mc.salesforce.com;
+ h=From:To:Subject:Date:List-Help:MIME-Version:Reply-To:Message-ID:Content-Type;
+ bh=a6HgXV3JkdRFBGzaIgDLsoORZCFvzlqDNGoPaGuBfa0=;
+ b=ifP1qtZRP0RfyEXQeersrMry18NRW7Ruzx3c+bE+2TBJFtPqWV4agJwbuXLwX3zsY8O7iNwxIYDm
+   syVyYvqBh58agCgb0rukGxjpEWzCP6S+ojpzL09A1yNihuvVWNDS643UjHtN2/MteybxV+FJCpyO
+   7E/moCfgcAYMmrK417kik8gnnJejVkGCLryMoTB6S6Q8708obzxSvuu0vuFIQfKBEDktmnaEd+iv
+   SqarbK9d9Bm3zZcyHuLf2ds+KPj+rtnZ5kRQyOlehdyQzHroObO6zlHt207DOLnfyl0gK8NLNiaI
+   MGBhX6CWUDhCmgf4jNkZequLsQZFC9y0M7AuQg==
+Received: by mta.email.sunrun.com id h0svda39mjcm for <john.smith@gmail.com>; Wed, 25 Nov 2026 20:02:16 +0000 (envelope-from <bounce-GHUP6VCLX5VEREEAORPTM6GNR4.110069@bounce.email.sunrun.com>)
+From: "Sunrun" <no-reply@email.sunrun.com>
+To: <john.smith@gmail.com>
+Subject: Your Sunrun automatic payment is scheduled to withdraw on 12/1/2026
+Date: Wed, 25 Nov 2026 14:02:16 -0600
+List-Help: <https://click.email.sunrun.com/subscription_center.aspx?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtaWQiOiI1MTQwMTI1MDgiLCJzIjoiMTE4NzE5ODIzIiwibGlkIjoiMTkiLCJqIjoiMjMwMTUyIiwiamIiOiI4NzkxIiwiZCI6IjExMDA2OSJ9.3f2jGsZH2Frap_m8wXUB41YeIgXf6qSVamoCo5pmdcw>
+MIME-Version: 1.0
+Reply-To: "Sunrun" <reply-KMHXYLBD5HAEBHD3TJ5J2KXA3A.110069@email.sunrun.com>
+X-SFMC-Stack: 11
+x-job: 514012508_230152
+Message-ID: <a58cdf26-d852-4625-ad88-e71a564d8022@atl1s11mta1519.xt.local>
+Feedback-ID: 514012508:230152:13.111.207.176:sfmktgcld
+Content-Type: multipart/alternative;
+	boundary="PGRUlXTi3MHZ=_?:"
+
+This is a multi-part message in MIME format.
+
+--PGRUlXTi3MHZ=_?:
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+sunrun
+ 
+
+ 
+ 
+ 
+See the details of your payment
+
+https://click.email.sunrun.com/?qs=ABp7ImQiOjUwNzEsInQiOjMyMTYsInMiOjExfQALAAAAAAdffDxQ8Xi4o1Q15DvqBsy9NscFd2YwfDakeIddX677OG91HDfY8LM9XTBJcahz7WYVFZn9nvo03EvAUX9ILQyBrjqafl0cAeFQS4zQyA 
+
+https://click.email.sunrun.com/?qs=ABp7ImQiOjUwNzEsInQiOjMyMTYsInMiOjExfQALAAAAAAdffDxQ8qmA1_pGnV6KSuFomR8JCds01M1DyPfwW51EPKaJ3iylAUzYWh2CNQ_1S3QmmEjhsqS6I4YeGvrURvPxh6yGmWr7q1l39uPBjA 
+
+
+Your automatic ACH payment of $258.34 is scheduled for 12/1/2026.
+ 
+ 
+ 
+
+
+ 
+ No action is needed if your payment info is up to date and funds are available. 
+
+
+
+To avoid overpaying, please note that a manual payment prior to the scheduled payment could result in a duplicate payment. 
+
+
+ 
+ 
+
+
+ 
+https://click.email.sunrun.com/?qs=ABp7ImQiOjUwNzEsInQiOjMyMTYsInMiOjExfQALAAAAAAdffDxQ86MYOl9soLcMISQUC_8c5D9CBy4PQ30aE7H6Vb1cE05HosgVqmJB3FluxgL295XtLGJaTPE4MZ5zYZHQyZKBciKkn8K4KI3HIQ 
+View your bill in the app 
+
+ 
+ 
+ 
+ 
+
+
+https://click.email.sunrun.com/?qs=ABp7ImQiOjUwNzEsInQiOjMyMTYsInMiOjExfQALAAAAAAdffDxQ9NwYeN_ESUDmFjn-IMJpXMFRyDvpxoj2CMmNFcc9fPcMl94y-fQE-zIf2n-ZAd90nQeG9HVy-Kr6oOhgtqWZPSKNxx8tWQ8alg 
+
+https://click.email.sunrun.com/?qs=ABp7ImQiOjUwNzEsInQiOjMyMTYsInMiOjExfQALAAAAAAdffDxQ9YWHpQkpixQk7UIGRG2S68fgDdZtwr_2fJ1N0IUH7iGXkrAfEmWwEWRV5MGP851tTOjMgyJjaKuOIPK4yv51yWsZnbHfbp9jRA 
+
+https://click.email.sunrun.com/?qs=ABp7ImQiOjUwNzEsInQiOjMyMTYsInMiOjExfQALAAAAAAdffDxQ9m_B7pxmMhRW0TYVAFDHPISmldWVBtdxPe_pAaLuS4S8a8MhpEHrjW6L_Q7kXodqb7KHToBCyaFgVtXtzsE-F7aOq7y_EaWE4Q 
+
+https://click.email.sunrun.com/?qs=ABp7ImQiOjUwNzEsInQiOjMyMTYsInMiOjExfQALAAAAAAdffDxQ98cfKxG9-wAQHOiLFhRgz0AWmyLNajCIObtfkdNnpWzL0sjPVvdWjc_cjGfCVZgrc4VNEk9FwD51XQu8D5fTQlVaovu_DyOu8A 
+
+https://click.email.sunrun.com/?qs=ABp7ImQiOjUwNzEsInQiOjMyMTYsInMiOjExfQALAAAAAAdffDxQ-OlpiFVw9up_H_kaCvmCWWb0piitSh2AZoQ9O1_rpHXErLCHU5UrGlvwamZvFs9p3JeTDSUVYhxD3ALaJHXmKMoOm8HItmHRgg 
+
+(c) 2026 Sunrun. All rights reserved.
+1800 Ashton Blvd, Lehi, UT 84048 
+
+https://click.email.sunrun.com/?qs=ABp7ImQiOjUwNzEsInQiOjMyMTYsInMiOjExfQALAAAAAAdffDxQ-b48PRr31Up0KeNC7lozdHz88kGDSPI8PxQaPpNGrcpWiqcf8f-1FydT8Mw26vNgX44c_6LiHfZjArjyQNrYp91xK7a8Get2dw 
+State Contractor License Info   |  
+https://click.email.sunrun.com/?qs=ABp7ImQiOjUwNzEsInQiOjMyMTYsInMiOjExfQALAAAAAAdffDxQ-jX5Rgc5nVHbpJleTlVJOEHvW5wqFOrxjODHKh1CHsZxGv4CC452p1E72joLYjN0cGp7y1XYl454znidBOwKxpK4SpxJvucHpQ 
+Privacy
+
+https://click.email.sunrun.com/?qs=ABp7ImQiOjUwNzEsInQiOjMyMTYsInMiOjExfQALAAAAAAdffDxQ-8YEVdQ9bGgrR9UFC7JcCplmA3Pp0DM2g0Woojc3DH4pyoTAygMulbd_6HJpmvtJlAA9bgfNdhVSqSULVGqcY40UXRLWYL8ijA 
+Click here to view online 
+
+
+ 
+ 
+
+
+
+--PGRUlXTi3MHZ=_?:
+Content-Type: text/html;
+	charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="https://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" lang="en" xml:lang="en" style="width: 100%;">
+<head></head>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<!--[if !mso><!-- -->
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<!--<![endif-->
+<meta content="width=device-width; initial-scale=1.0; maximum-scale=1.0; user-scalable=no;" name="viewport">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex, no follow">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light dark" />
+<meta name="supported-color-schemes" content="light dark" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,700;0,800;1,400;1,700;1,800&display=swap" rel="stylesheet">
+<title>sunrun</title>
+<style type="text/css">
+.ExternalClass { width:100%; }
+.ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass font, .ExternalClass td, .ExternalClass div { line-height: 100%; }
+table td p { border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+h1, h2, h3, h4, h5, h6 { font-size: inherit; padding: 0; margin: 0; color: black; line-height: 100%; }
+.applelinks a { text-decoration: none; color: inherit !important; }
+a { color: black; text-decoration: none; }
+a, a:link, a:visited { color: inherit; text-decoration: none; }
+span.MsoHyperlink { mso-style-priority: 99; color: inherit; }
+span.MsoHyperlinkFollowed { mso-style-priority: 99; color: inherit; }
+img { border: 0px !important; }
+.dn { display: none !important; }
+body { font-family: Segoe UI, Arial, sans-serif; font-size: 14px; -webkit-text-size-adjust: none; -ms-text-size-adjust: none; -webkit-font-smoothing: antialiased; margin: 0; padding: 0; width: 100% !important; }
+.bradiust { -webkit-border-top-left-radius: 15px; -webkit-border-top-right-radius: 15px; -moz-border-radius-topleft: 15px; -moz-border-radius-topright: 15px; border-top-left-radius: 15px; border-top-right-radius: 15px; overflow: hidden; }
+.bradiusb { -webkit-border-bottom-right-radius: 15px; -webkit-border-bottom-left-radius: 15px; -moz-border-radius-bottomright: 15px; -moz-border-radius-bottomleft: 15px; border-bottom-right-radius: 15px; border-bottom-left-radius: 15px; overflow: hidden; }
+@media all {
+.font { font-family: Untitled Sans, Nunito Arial, sans-serif !important; }
+.shadow { box-shadow: 0px 8px 10px rgba(0,0,0,0.05); }
+}
+@media only screen and (max-width: 480px) {
+.center { text-align: center !important; text-align: -webkit-center !important; margin-left: auto !important; margin-right: auto !important; }
+.w100m, .column50, .column33, .column25, .column75, .column66 { width: 100% !important; }
+.w90m { width: 90% !important;}
+.expandm { width: 100% !important; display: block !important; }
+.resizem { width: 100% !important; height: auto !important; }
+.hidem { display: none !important; }
+.h1m { font-size: 22px !important;}
+.h2m { font-size: 15px !important;}
+.h3m { font-size: 13px !important;}
+.tcenterm { text-align: center !important; }
+.tleftm { text-align: left !important; }
+.trightm { text-align: right !important; }
+.height0m { height: 0 !important; }
+.showm { display: block !important; max-height: 1000px !important; width: 100% !important; overflow: visible !important; align: center !important; }
+.logo { width: 100px !important; height: auto !important; }
+.border0m { border: 0px !important; }
+.borderlr0m { border-left: 0px !important; border-right: 0px !important; }
+.pad0m { padding: 0px !important; }
+.padlr0m { padding-left: 0px !important; padding-right: 0px !important; }
+.padt0m { padding-top: 0px !important; }
+.padt5m { padding-top: 5px !important; }
+.padt10m { padding-top: 10px !important; }
+.padt20m { padding-top: 20px !important; }
+.padt30m { padding-top: 30px !important; }
+.padb0m { padding-bottom: 0px !important;}
+.padb5m { padding-bottom: 5px !important;}
+.padb10m { padding-bottom: 10px !important;}
+.padb20m { padding-bottom: 20px !important;}
+.padb30m { padding-bottom: 30px !important;}
+.paddingAdjust { padding: 15px 0px 3px 0px !important; }   
+.paddingAdjust2 { padding: 0px 0px 10px 0px !important; }
+.paddingAdjust3 { padding: 0px 15px 0px 15px !important; }    
+.heightFix { padding-top: 15px!important; padding-bottom:15px!important; height: auto!important; } 
+.mFont { font-size:28px!important;  line-height:34px!important;}  
+.mFont2 { font-size:18px!important;  line-height:24px!important;}
+.mFont3 { font-size:25px!important;  line-height:30px!important;}
+.mFont4 { font-size:16px!important;  line-height:22px!important;}
+.mFont5 { font-size:14px!important;  line-height:18px!important;} 
+.mFont6 { font-size:20px!important;  line-height:26px!important;} 
+.mFont7 { font-size:22px!important;  line-height:28px!important;}  
+.mFont8 { font-size:24px!important;  line-height:30px!important;}
+.mFont9 { font-size:28px!important;  line-height:31px!important;}
+.mFont10 { font-size:20px!important;  line-height:24px!important;}     
+}
+@media only screen and (max-width: 576px) {
+.ow100 { width: 100% !important; }
+.w100 { width: 100% !important; }
+.w90 { width: 90% !important; }
+.hide { display: none !important; }
+.resize { width: 100% !important; height: auto !important; }
+.resize img { max-width: 100% !important; height: auto !important; }
+.resize a { width: auto !important; height: auto !important; }
+.expand { width: 100% !important; display: block !important; }
+.height0 { height: 0 !important; }
+.column50 { width: 50%; }
+.column50a { width: 50%; }
+.column33 { width: 33.33%; }
+.column25 { width: 25%; }
+.column75 { width: 75%; }
+.column66 { width: 66%; }
+.tcenter { text-align: center !important; }
+.show { display: block !important; max-height: 1000px !important; width: 100% !important; overflow: visible !important; align: center !important; }
+.border0 { border: 0px !important; }
+.borderlr0 { border-left: 0px !important; border-right: 0px !important; }
+.padlr0 { padding-left: 0px !important; padding-right: 0px !important; }
+/*PADDING*/
+.pad0 { padding: 0px !important; }
+.pad5 { padding: 5px !important; }
+.pad10 { padding: 10px !important; }
+.pad15 { padding: 15px !important; }
+.pad20 { padding: 20px !important; }
+.pad25 { padding: 25px !important; }
+.pad30 { padding: 30px !important; }
+.padt0 { padding-top: 0px !important; }
+.padt5 { padding-top: 5px !important; }
+.padt10 { padding-top: 10px !important; }
+.padt15 { padding-top: 15px !important; }
+.padt20 { padding-top: 20px !important; }
+.padt25 { padding-top: 25px !important; }
+.padt30 { padding-top: 30px !important; }
+.padr0 { padding-right: 0px !important; }
+.padr5 { padding-right: 5px !important; }
+.padr10 { padding-right: 10px !important; }
+.padr15 { padding-right: 15px !important; }
+.padr20 { padding-right: 20px !important; }
+.padr25 { padding-right: 25px !important; }
+.padr30 { padding-right: 30px !important; }
+.padb0 { padding-bottom: 0px !important; }
+.padb5 { padding-bottom: 5px !important; }
+.padb10 { padding-bottom: 10px !important; }
+.padb15 { padding-bottom: 15px !important; }
+.padb20 { padding-bottom: 20px !important; }
+.padb25 { padding-bottom: 25px !important; }
+.padb30 { padding-bottom: 30px !important; }
+.padl0 { padding-left: 0px !important; }
+.padl5 { padding-left: 5px !important; }
+.padl10 { padding-left: 10px !important; }
+.padl15 { padding-left: 15px !important; }
+.padl20 { padding-left: 20px !important; }
+.padl25 { padding-left: 25px !important; }
+.padl30 { padding-left: 30px !important; }
+}
+@media (prefers-color-scheme: dark) {
+.dm_body{ background-color: #000000 !important; }
+.dm_contentbody{ background-color: #003762 !important; }  
+.dm_darkest{ background-color: #4E4E4E !important; }
+.dm_darker{ background-color: #9B9B9B !important; }
+.dm_dark{ background-color: #C0C0C0 !important; }
+.dm_text { color: #ffffff !important; }
+.dm_link{ color: #C0C0C0 !important; }
+.dm-grad {background-color: #003762;background: #003762 !important; background: linear-gradient(180deg, #003762 0.07%, #003762 30.19%, #4e4b1d 60.25%, #4e4b1d 83.19%) !important;}
+h1, h2, h3 { color: #ffffff !important; }
+/* OL STYLES DM */
+[data-ogsc] .dm_body{ background-color: #000000 !important; }
+[data-ogsc] .dm_contentbody{ background-color: #003762 !important; }  
+[data-ogsc] .dm_darkest{ background-color: #4E4E4E !important; }
+[data-ogsc] .dm_darker{ background-color: #9B9B9B !important; }
+[data-ogsc] .dm_dark{ background-color: #C0C0C0 !important; }
+[data-ogsc] .dm_text { color: #ffffff !important; }
+[data-ogsc] .dm_link{ color: #C0C0C0 !important; }
+[data-ogsc] .dm-grad {background: #003762 !important; background: linear-gradient(180deg, #003762 38.47%, #4e4b1d 100%) !important;}
+[data-ogsc] h1, h2, h3 { color: #ffffff !important; }
+div > u + .body .dm-grad {
+background-color: #003762; background: #003762 !important; background: linear-gradient(180deg, #003762 38.47%, #4e4b1d 100%) !important;
+}
+}
+</style>
+<!--[if !mso]-->
+<style type="text/css">
+.sup {
+line-height: 60% !important;
+font-size: 60% !important;
+}
+</style>
+<!--<![endif]-->
+<!--[if mso> <style type="text/css"> body { margin: 0 !important; padding: 0 !important; font-family: Segoe UI, Arial, sans-serif; } table, td, div, p { font-family: Segoe UI, Arial, sans-serif; line-height: normal; } </style> <xml> <o:OfficeDocumentSettings> <o:AllowPNG/> <o:PixelsPerInch>96</o:PixelsPerInch> </o:OfficeDocumentSettings> </xml> <![endif-->
+<img src="https://click.email.sunrun.com/open.aspx?qs=ABp7ImQiOjUwNzEsInQiOjMyMTYsInMiOjExfQALAAAAAAdffDxQ5JJ1Fqw3OYUcAMJruqi3Ol9xh62xm8ol8Vhh3kVbopx9DvwDz9SD6LoHlvY06ZpmgnIetAEwDPm6IAq_cw4c&d=110069&bmt=0" width="1" height="1" alt="">
+</head>
+<body class="tli" style="-webkit-text-size-adjust: none;-ms-text-size-adjust: none; padding: 0; margin: 0; background-color: white;"><style type="text/css">
+div.preheader 
+{ display: none !important; } 
+</style>
+<div class="preheader" style="font-size: 1px; display: none !important;"></div>
+  <table width="100%" border="0" align="center" cellpadding="0" cellspacing="0" style="width: 100%;" role="presentation">
+    <tr>
+      <td class="" align="center" style="background-color: #f4f7fa;">
+        <table class="w100" width="576" border="0" align="center" cellpadding="0" cellspacing="0" role="presentation">
+          <!-- START ROUNDED BOX - DARK -->
+          <tr>
+            <td style="padding-top: 0px;">
+                  <!-- START HEADER -->
+               <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"><div style="font-size:13px; font-family:courier new; color:#666666; text-align:center;"></div>
+<!--  --> </td></tr></table>
+              <!-- /// END HEADER -->
+              <!-- START BODY/FOOTER MODS -->
+              <table id="" width="100%" border="0" cellspacing="0" class="" style="" cellpadding="0" role="presentation">
+                <tr>
+                  <td align="center" class="" style="color: #ffffff;">
+                    <table border="0" cellpadding="0" cellspacing="0" width="100%" style="" role="presentation">
+                      <tbody>
+                        <tr>
+                          <!-- BG START -->
+                          <td class="" align="center" style="" bgcolor="">
+                            
+                                  <div style="display: none; max-height: 0px; overflow: hidden;">
+See the details of your payment
+</div>
+<!-- Insert &#847;&zwnj;&nbsp; hack after hidden preview text -->
+<div style="display: none; max-height: 0px; overflow: hidden;">
+</div>                       
+
+<table border="0" cellpadding="0" align="center" cellspacing="0" width="576" class="w100m" style="" role="presentation">
+                            <tr>
+                              <td align="center" style="padding: 0px 0px 0px 0px;" class="">
+                                <table border="0" cellpadding="0" cellspacing="0" width="576" class="w100m" style="" role="presentation">
+                                  <tr>
+                                    <td align="center" style="background-color: #EEF5FF;" class="">
+                                      <table border="0" cellpadding="0" cellspacing="0" width="100%" style="" role="presentation">
+                                        <tr>
+                                          
+                                          <td align="center" style="">
+             
+<!--Header -->
+                            <table border="0" cellpadding="0" cellspacing="0" width="100%" style="" role="presentation">
+                            <tbody>
+                              <tr>
+                                <td align="center" width="" valign="top" style="padding-top: 0px; line-height: 1px;" >
+                                  <!--[if !mso]><!-->
+                                  <a href="https://click.email.sunrun.com/?qs=ABp7ImQiOjUwNzEsInQiOjMyMTYsInMiOjExfQALAAAAAAdffDxQ5bby6TCQnAzyFzUHqgwy3DH0R-iKckNErduSfAFjtGxeaLZb1HaVbr_4w4Xus2y9kX3ICL4yYpWjWgZlmB_-yulkgLUZ22xt6g"><img src="https://image.email.sunrun.com/lib/fe3511717164057f701478/m/1/fa64266b-bf0c-440f-bc89-293c25e61e75.png" width="576" class="expandm" style="display: none;" alt=""></a>
+                                  <!--<![endif]-->
+                                  <a href="https://click.email.sunrun.com/?qs=ABp7ImQiOjUwNzEsInQiOjMyMTYsInMiOjExfQALAAAAAAdffDxQ5kUEOkfGAdv3JjsAYkrX8h5RVAl9aI23q9OFRVkdzJGbTh5ASxP76iTELOp-bZo87uSdvxLBX2f3QSevML0v9MIVJ1AJpF_-hw"><img src="https://image.email.sunrun.com/lib/fe3511717164057f701478/m/1/fa64266b-bf0c-440f-bc89-293c25e61e75.png" width="576" class="hide" style="display: block;" alt=""></a>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+<!-- Header  END -->  
+                                       </td>
+                                        </tr>
+                                      </table>
+                                    </td>
+                                  </tr>
+                                </table>
+                                
+                              </td>
+                            </tr>
+                          </table><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner">                          <table border="0" cellpadding="0" align="center" cellspacing="0" width="576" class="w100m" style="" role="presentation">
+                            <tr>
+                              <td align="center" style="padding: 0px 0px 0px 0px;" class="">
+                                <table border="0" cellpadding="0" cellspacing="0" width="576" class="w100m" style="" role="presentation">
+                                  <tr>
+                                    <td align="center" style="background-color: #FFFFFF;" class="">
+                                      <table border="0" cellpadding="0" cellspacing="0" width="100%" style="" role="presentation">
+                                        <tr>
+                                          
+                                          <td align="center" style="">
+             
+                            <!-- C1E -->
+                            <table width="90%" border="0" align="center" cellpadding="0" cellspacing="0">
+                              <tr>
+                                <td class="" align="left" style="font-family: 'Helvetica', 'Arial', sans-serif;color: #000000; line-height:38px; font-size: 32px; padding: 30px 0px 20px 0px;">
+<p class="mFont3" style="margin: 0px; font-family: 'Helvetica', 'Arial', sans-serif;color: #000000; line-height:30px; font-size: 25px;text-align:left;">Your automatic ACH payment of $258.34 is scheduled for 12/1/2026.</p>                                  
+                                
+                                </td>
+                              </tr>
+                            </table>
+                                       </td>
+                                        </tr>
+                                      </table>
+                                    </td>
+                                  </tr>
+                                </table>
+                                
+                              </td>
+                            </tr>
+                          </table></td></tr></table><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner">                          <table border="0" cellpadding="0" align="center" cellspacing="0" width="576" class="w100m" style="" role="presentation">
+                            <tr>
+                              <td align="center" style="padding: 0px 0px 0px 0px;" class="">
+                                <table border="0" cellpadding="0" cellspacing="0" width="576" class="w100m" style="" role="presentation">
+                                  <tr>
+                                    <td align="center" style="background-color: #FFFFFF;" class="">
+                                      <table border="0" cellpadding="0" cellspacing="0" width="100%" style="" role="presentation">
+                                        <tr>
+                                          
+                                          <td align="center" style="">                                             
+                                                                                                 <!-- E1E -->
+                          <table width="90%" border="0" align="center" cellpadding="0" cellspacing="0">
+
+                            <tr>
+                              <td class="" align="left" style="font-family: 'Helvetica', 'Arial', sans-serif;color: #000000; line-height:24px; font-size: 18px; padding: 5px 0px 15px 0px;">
+                                
+ <p class="mFont2" style="margin: 0 auto; font-family: 'Helvetica', 'Arial', sans-serif;color: #000000; line-height:24px; font-size: 18px;text-align:left;">No action is needed if your payment info is up to date and funds are available. <br><br>
+
+To avoid overpaying, please note that a manual payment prior to the scheduled payment could result in a duplicate payment. 
+</p>
+  
+                              </td>
+                              </tr>
+                          </table>
+                          <!-- E1E END -->
+                                            
+                                       </td>
+                                        </tr>
+                                      </table>
+                                    </td>
+                                  </tr>
+                                </table>
+                                
+                              </td>
+                            </tr>
+                          </table></td></tr></table><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"><table border="0" cellpadding="0" align="center" cellspacing="0" width="576" class="w100m" style="" role="presentation">
+                            <tr>
+                              <td align="center" style="padding: 0px 0px 0px 0px;" class="">
+                                <table border="0" cellpadding="0" cellspacing="0" width="576" class="w100m" style="" role="presentation">
+                                  <tr>
+                                    <td align="center" style="background-color: #FFFFFF;" class="">
+                                      <table border="0" cellpadding="0" cellspacing="0" width="100%" style="" role="presentation">
+                                        <tr>
+                                          
+                                          <td align="center" style="">
+                                            
+<table width="90%" border="0" align="center" cellpadding="0" cellspacing="0" class="w90">
+                            <tr>
+                              <td class="w90" align="left" style=" font-family: 'Helvetica', 'Arial', sans-serif;color: #000000; line-height:24px; font-size: 18px; padding: 5px 0px 25px 0px;">
+                                <table width="" border="0" align="left" cellpadding="0" cellspacing="0" class="w100">
+                            <tr>
+                              <td class="w90" align="left" style="font-family: 'Helvetica', 'Arial', sans-serif;color: #000000; line-height:24px; font-size: 18px;  padding: 10px 25px 10px 30px; background-color:#1F2647;border-radius:22px;">
+                                <p class="" style="margin: auto; font-family: 'Helvetica', 'Arial', sans-serif;color: #FFFFFF;line-height:22px; font-size: 16px; text-align:center;">
+                                  <a href="https://click.email.sunrun.com/?qs=ABp7ImQiOjUwNzEsInQiOjMyMTYsInMiOjExfQALAAAAAAdffDxQ5-RestPVFiQJhq7f49izar0F3glJdHLm2RPIpSqmICoOO77MX1g97Q2-kjbrzkw7RSFcMNlJY8JnBUvNMOP7n_HXoJZExJR1YQ" style="text-decoration:none; outline:none;color: #FFFFFF;">View your bill in the app</a>
+                                   </p>
+                              </td>
+                              </tr>
+                
+                
+              </table>
+                         
+                                       </td>
+                                        </tr>
+                                      </table>          <!-- CTA END -->                                             
+ 
+                                            
+                                       </td>
+                                        </tr>
+                                      </table>
+                                    </td>
+                                  </tr>
+                                </table>
+                                
+                              </td>
+                            </tr>
+                          </table>
+
+</td></tr></table><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner">                          <table border="0" cellpadding="0" align="center" cellspacing="0" width="576" class="w100m" style="" role="presentation">
+                            <tr>
+                              <td align="center" style="padding: 0px 0px 0px 0px;" class="">
+                                <table border="0" cellpadding="0" cellspacing="0" width="576" class="w100m" style="" role="presentation">
+                                  <tr>
+                                    <td align="center" style="background-color: #FFFFFF;" class="">
+                                      <table border="0" cellpadding="0" cellspacing="0" width="100%" style="" role="presentation">
+                                        <tr>
+                                          
+                                          <td align="center" style="">
+             
+<!-- Litmus-->
+<style data-ignore-inlining=""> 
+@media (prefers-color-scheme: dark) { #_t::before {content:url('https://zhyxo65q.emltrk.com/v2/zhyxo65q?rd&i=118719823&t=003UJ00001V4QCrYAN');}} 
+@media (prefers-color-scheme: light) { #_t::before {content:url('https://zhyxo65q.emltrk.com/v2/zhyxo65q?rl&i=118719823&t=003UJ00001V4QCrYAN');}} 
+@media print{ #_t {background-image:url('https://zhyxo65q.emltrk.com/v2/zhyxo65q?p&i=118719823&t=003UJ00001V4QCrYAN');}} 
+div.OutlookMessageHeader {background-image:url('https://zhyxo65q.emltrk.com/v2/zhyxo65q?f&i=118719823&t=003UJ00001V4QCrYAN')} 
+table.moz-email-headers-table {background-image:url('https://zhyxo65q.emltrk.com/v2/zhyxo65q?f&i=118719823&t=003UJ00001V4QCrYAN')} 
+blockquote #_t {background-image:url('https://zhyxo65q.emltrk.com/v2/zhyxo65q?f&i=118719823&t=003UJ00001V4QCrYAN')} 
+#MailContainerBody #_t {background-image:url('https://zhyxo65q.emltrk.com/v2/zhyxo65q?f&i=118719823&t=003UJ00001V4QCrYAN')} 
+</style><div id="_t"></div>
+<img src="https://zhyxo65q.emltrk.com/v2/zhyxo65q?i=118719823&t=003UJ00001V4QCrYAN" width="1" height="1" border="0" alt="">
+<!-- Litmus-->
+                                            
+                                            
+                                       </td>
+                                        </tr>
+                                      </table>
+                                    </td>
+                                  </tr>
+                                </table>
+                                
+                              </td>
+                            </tr>
+                          </table>
+
+</td></tr></table><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"> <!-- FOOTER -->
+
+                            <!-- LOGO/LEGAL -->
+                            <table width="576" class="w100m" border="0" cellspacing="0" cellpadding="0" role="presentation">
+                              <tr>
+                                <td class="shadow" align="center" style="background-color: #F2F2F6; padding: 50px 30px;">
+                                  <table width="90%" border="0" align="center" cellpadding="0" cellspacing="0" role="presentation">
+                                    <tr>
+                                      <td valign="top">
+                                        <table class="w100" width="100%" border="0" align="left" cellpadding="0" cellspacing="0" role="presentation">
+                                          <tr>
+                                            <td style="">
+                                              <table class="w100m" width="100%" border="0" align="left" cellpadding="0" cellspacing="0" role="presentation">
+                                                <tr>
+                                                  <td>
+                                                    <table class="w100m" width="100%" border="0" align="left" cellpadding="0" cellspacing="0" role="presentation">
+                                                      <tr>
+                                                        <!-- IMAGE -->
+                                                        <td class="expandm center" align="left"><a  href="https://click.email.sunrun.com/?qs=ABp7ImQiOjUwNzEsInQiOjMyMTYsInMiOjExfQALAAAAAAdffDxQ6Gnbr5fW0qZIjI5m-hwCxl9ryQOjQAreAKCCrz5B4YAy9BXtVLLx9OAA5eXcy5elFXQOjgYOuYMYtTSts3t-ac_QyOIVLH-OQw" style="text-decoration:none; outline:none;"><img alt="FooterLogo" src="https://image.email.sunrun.com/lib/fe3511717164057f701478/m/1/92ae67b9-d03a-4410-8570-8650536c3390.png" style="display: block; border: 0; color: white; font-size: 20px; font-weight: bold; font-family: sans-serif;" width="150"></a></td>
+                                                        <td class="expandm padt20 center" align="right">
+                                                          <table border="0" cellpadding="0" cellspacing="0" role="presentation">
+                                                            <tr>
+                                                              <td align="center" style="padding-right: 8px;"><a   data-linkto="https://" href="https://click.email.sunrun.com/?qs=ABp7ImQiOjUwNzEsInQiOjMyMTYsInMiOjExfQALAAAAAAdffDxQ6f0gVN-p9aVX3G_MvOvFQ7a6VvT8jp5_pj6ybWLg4iYbo0mCdq2zR7c0XeGBoNQZrqTfwBtc0wUe0RdwSz6KFu9AY9z8UD2CMw" title=""><img alt="facebook" data-assetid="32101" src="https://image.email.sunrun.com/lib/fe3511717164057f701478/m/1/b7b51368-6ca9-4238-95b6-775ea381cbee.png" style="display: block; border: 0;" width="22"></a></td>
+                                                              <td align="center" style="padding-left: 8px; padding-right: 8px;"><a   data-linkto="https://" href="https://click.email.sunrun.com/?qs=ABp7ImQiOjUwNzEsInQiOjMyMTYsInMiOjExfQALAAAAAAdffDxQ6qztU3oAVyiC83AA-FQ23rjfJlJgS0q7fNZaMg8dbrBWS2K1Fb1fv1UmNdarFys0V8YAe_XsOn70t5AOnrRpngpg4YABmies-Q" title=""><img alt="Instagram" data-assetid="288" src="https://image.email.sunrun.com/lib/fe3511717164057f701478/m/1/81c7248d-0682-4cd4-bcf3-07000843e470.png" width="22" style="display: block; border: 0;"></a></td>
+                                                              <td align="center" style="padding-left: 8px; padding-right: 8px;"><a   data-linkto="https://" href="https://click.email.sunrun.com/?qs=ABp7ImQiOjUwNzEsInQiOjMyMTYsInMiOjExfQALAAAAAAdffDxQ66yBlLck8d0vjIszCybX8-WSN3qR4HMXr7VRxpj6d35mo6MZ5FjZfoUUUklUqP-5mZvKmQeaY7USPdlbrdoqvEnb04sWYL_mrQ" title=""><img alt="twitter" data-assetid="299" src="https://image.email.sunrun.com/lib/fe3511717164057f701478/m/1/51de2f53-4be9-46e6-be40-d43d831f739f.png" style="display: block; border: 0;" width="22"></a></td>
+                                                              <td align="center" style="padding-left: 8px;"><a   data-linkto="https://" href="https://click.email.sunrun.com/?qs=ABp7ImQiOjUwNzEsInQiOjMyMTYsInMiOjExfQALAAAAAAdffDxQ7B_JUxIq047uxVMp68kPE7_v4Fou4DYM5g8WYYTHsyQoBLeXcHruqr3zc0NGdRoY8yyMNWLsfsyR9UyTpuN2PMdC7dYeAE-h1g" title=""><img alt="linkedin" data-assetid="32091" src="https://image.email.sunrun.com/lib/fe3511717164057f701478/m/1/dd784f03-8f46-49d9-b478-dea66477a3ed.png" style="display: block; border: 0;" width="22"></a></td>
+                                                            </tr>
+                                                          </table>
+                                                        </td>
+                                                      </tr>
+                                                    </table>
+                                                    
+                                                  </td>
+                                                </tr>
+                                              </table>
+                                            </td>
+                                          </tr>
+                                          <tr>
+             
+                                                <!-- COPY -->
+                                            <td class="font tcenter padt20m" style="padding-top: 30px; text-align: left; font-size: 12px; line-height: 24px; color: white; font-family: Untitled Sans, Nunito Arial, sans-serif; font-weight: 200;color:#000000;">&copy;  2026 Sunrun. All&nbsp;rights&nbsp;reserved.<br><a style="color:#000000; text-decoration: none;">1800 Ashton Blvd, Lehi,&nbsp;UT&nbsp;84048</a></td>
+                                          </tr>
+                                          <tr>
+                                            <!-- COPY -->
+                                            <td class="font tcenter" style="padding-top:20px; text-align: left; font-size: 12px; line-height: 24px; color: #000000; font-family: Untitled Sans, Nunito Arial, sans-serif; font-weight: bold;">
+                                              <a   data-linkto="https://" href="https://click.email.sunrun.com/?qs=ABp7ImQiOjUwNzEsInQiOjMyMTYsInMiOjExfQALAAAAAAdffDxQ7dFJgkx0e6lYLPficOUBpx8blaKH8HSTYEQtoM82UPT2oGS46m91Cv7Y8tVt1AK2kpYZz-ItApCUMj0JnpfFb6HrINhM9Lb6Lg" style="color: #000000; text-decoration: underline;" title="">State&nbsp;Contractor&nbsp;License&nbsp;Info</a> &nbsp;|&nbsp; <a  href="https://click.email.sunrun.com/?qs=ABp7ImQiOjUwNzEsInQiOjMyMTYsInMiOjExfQALAAAAAAdffDxQ7tHDnYsmPD75XONcrNrgZnI58H05w_rfKhe9apzx2duv4NKAlNhpd99T0mZ-AC0_81xi0Hib5EUIDOVXgKdQYuzBFn9F7ukYJg" style="color: #000000;text-decoration: none;"><u>Privacy</u></a><br><a style="text-decoration:underline; color: #000000" href="https://click.email.sunrun.com/?qs=ABp7ImQiOjUwNzEsInQiOjMyMTYsInMiOjExfQALAAAAAAdffDxQ8M2LzhjK8r3kJb95swq6ugXgQmqY4j85jQ9tk_Jh6gKvtrEBwFM-RWZNPjYwwIT-9f3YgWKksI4Fy7o6YyctCK79UtLuk4tUjg">Click&nbsp;here&nbsp;to&nbsp;view&nbsp;online</a>
+  
+                                            
+                                            </td>
+                                          </tr>
+                                        </table>
+                                      </td>
+                                    </tr>
+                                  </table>
+                                </td>
+                              </tr>
+                            </table>
+                            <!-- END FOOTER /// --></td></tr></table>
+                            
+                                                    </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>
+
+--PGRUlXTi3MHZ=_?:--
+

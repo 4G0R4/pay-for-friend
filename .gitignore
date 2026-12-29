@@ -1,0 +1,15 @@
+node_modules/
+.wrangler/
+.DS_Store
+.*.txt
+# Generated bill SQL and address lists. These carry REAL bitcoin addresses, and
+# keeping them out of git is the whole point of storing addresses in D1 rather
+# than in src/. Root-level only, so migrations/*.sql stays tracked.
+/*.sql
+*addresses*.txt
+
+# .dev.vars is deliberately NOT ignored, unlike the usual convention: it holds
+# no secrets, only the empty NTFY_URL that stops local testing from publishing
+# real notifications. Keep it that way — if you need a secret locally, pass it
+# on the command line rather than putting it in a tracked file.
+

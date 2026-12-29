@@ -1,0 +1,18 @@
+{
+  "name": "pay-for-a-friend",
+  "version": "0.0.1",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Non-custodial courier: a proxy pays a US bill, settled in bitcoin. Holds no funds, no keys, no spending authority.",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.8",
+    "wrangler": "^4.168.0"
+  }
+}

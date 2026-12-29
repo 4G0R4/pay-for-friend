@@ -1,0 +1,127 @@
+Delivered-To: john.smith@gmail.com
+Received: by 2002:ad4:424b:0:b0:90c:e054:8511 with SMTP id l11csp9497702qvq;
+        Wed, 23 Sep 2026 09:04:40 -0700 (PDT)
+X-Received: by 2002:a17:90b:2e0d:b0:39e:6c6a:4b6e with SMTP id 98e67ed59e1d1-3a07e6bc689mr2768945a91.56.1790179479901;
+        Wed, 23 Sep 2026 09:04:39 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1790179479; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bJBSbZmwPebIDTZxSFySf45lRqr9ZH/UBMo9BtwZ0v+YxRti/miHcDt7jSen7/te+s
+         jSIp8gb+6BfGOYDXmU9asVS+EtSSZPlYG0waitCLGUoxwbRjl503p4mSLSS0gtYPkVYc
+         IPYnorIW5e/CRmGOhdTLmOmfbGtBvFGlt8OJjzLyg2g4QCn9ZJqSu6Mw8mcJHIf6kx4M
+         ypigi9TFzGtlRAYN21I10FkZFm28qS+rEJSZjsftIFL4/9O1sIar/F0XzRH654r4f/Py
+         1NvOHNyo4+iAp8OTj+Ca9uJCvJR9G8H5ioWNxPB/2hvbMRhUEXuhjYJ9Fvh4rOQaqXe7
+         FJxA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:from:subject:content-transfer-encoding:message-id:date
+         :mime-version:dkim-signature:dkim-signature;
+        bh=gdu46m0smBhgCb50WlNU3u+acgxrmkoKNiaC3NZuCcE=;
+        fh=QcpRdifVPnHuvrFuKK325gTN6iaRIUoll1Wc181IXtU=;
+        b=piMqvQ29lMwS0Ueg5+RPo37Njr20/5LtyrQND3uYdLofNTE25XbS9OPKrU26+PZ3id
+         w8KWq3t7u8gZHAfhz5omt9fMpzGnz9ayNBFGCOK7TDEZ494IIgdAHPfhQ0crs7gJDVgF
+         FictvxOqmiXxoRnxQT7WDQVCBqgfIHfqTO2QdhBeDtiFT4/2O/fIIcHiO6aeC+6jI19I
+         RjDYdMENdj76htTQQCmeMuuyRmiJTUTz6VVNAmiBereK2LNIUSH7zNzOMEdV/AdP63lb
+         p6iDtrbDJ0Z+g0gA71RZPNSw3fg8C0uYCw3ycXJMzEHe90EcBByp1zhoiK9VzGwS54BS
+         6SkQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@billpay.pge.com header.s=s1 header.b=rNrt22ip;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=VyCouXzP;
+       spf=pass (google.com: domain of bounces+3581780-ebc2-john.smith=gmail.com@kubra.billpay.pge.com designates 167.89.24.30 as permitted sender) smtp.mailfrom="bounces+3581780-ebc2-john.smith=gmail.com@kubra.billpay.pge.com";
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=billpay.pge.com
+Return-Path: <bounces+3581780-ebc2-john.smith=gmail.com@kubra.billpay.pge.com>
+Received: from o3.kubra.billpay.pge.com (o3.kubra.billpay.pge.com. [167.89.24.30])
+        by mx.google.com with ESMTPS id 41be03b00d2f7-cc75f673a03si5585562a12.306.2026.09.23.09.04.39
+        for <john.smith@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 23 Sep 2026 09:04:39 -0700 (PDT)
+Received-SPF: pass (google.com: domain of bounces+3581780-ebc2-john.smith=gmail.com@kubra.billpay.pge.com designates 167.89.24.30 as permitted sender) client-ip=167.89.24.30;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@billpay.pge.com header.s=s1 header.b=rNrt22ip;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=VyCouXzP;
+       spf=pass (google.com: domain of bounces+3581780-ebc2-john.smith=gmail.com@kubra.billpay.pge.com designates 167.89.24.30 as permitted sender) smtp.mailfrom="bounces+3581780-ebc2-john.smith=gmail.com@kubra.billpay.pge.com";
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=billpay.pge.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=billpay.pge.com;
+	h=mime-version:date:content-type:content-transfer-encoding:subject:from:
+	to:cc:content-type:date:feedback-id:from:subject:to;
+	s=s1; t=1790179478;
+	bh=gdu46m0smBhgCb50WlNU3u+acgxrmkoKNiaC3NZuCcE=;
+	b=rNrt22ipw+uOX0bPfUYKvncPOWD5V3xlNT7ekmwa0+S33KhGeGEcJ5g0gsPphuHvupLO
+	30X4ecu9lg5VkMtHbWixIZdxT4tEzPDzfKA1CFVBb9vaXIsoeOizbpZ8LtXs12OQJNg94G
+	evUbCRqlfdVi3OqChISpbjJPGXNB+Qb+Oh4t5pg/xRoe9w5sDTdLmVxA5GgSE5xxF3VmMp
+	nL/tAPUGV77jsphxZDjJiIffZEf70lcsCSbjyuPbeXYjDjqwPCJyjQONtumJUbh3tS5bQ/
+	XpPyjD7z6ECbebzcf9jCMPEJzjyNF57V7mo/RKLY/HlGf7c+XKmiWNVGLUeDi2Mg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.info;
+	h=mime-version:date:content-type:content-transfer-encoding:subject:from:
+	to:cc:content-type:date:feedback-id:from:subject:to;
+	s=smtpapi; t=1790179478;
+	bh=gdu46m0smBhgCb50WlNU3u+acgxrmkoKNiaC3NZuCcE=;
+	b=VyCouXzPdIk3grAgD4H4POgskASka9HDcof8rO2UvdRUOxUmCLkwKZMbYYZg5k33ZKCf
+	Fg0QK9o1GTOStzi6HndHE1bUUrGyH3JNLzpOIpgXwE+JnrykkFSYffzRjRmYMMX/IUdFil
+	R6O23Jjc43lzwmkwb0f46WH76xq9EQLyA=
+Received: by recvd-595bccf879-qbz9j with SMTP id recvd-595bccf879-qbz9j-1-6AB3F895-165
+	2026-09-23 16:04:37.658170373 +0000 UTC m=+138996.388822160
+Received: from USE1IDXPRDAPP6 (unknown)
+	by geopod-ismtpd-104 (SG) with ESMTP
+	id gmKA3ECUQSyHIHvxYAIdDg
+	for <john.smith@gmail.com>;
+	Wed, 23 Sep 2026 16:04:37.476 +0000 (UTC)
+MIME-Version: 1.0
+Date: Wed, 23 Sep 2026 16:04:38 +0000 (UTC)
+Message-ID: <29-708319508@KUBRA.COM>
+Content-Type: text/html; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-Priority: 3 (Normal)
+Subject: PG&E Autopay Approved
+From: DoNotReply@billpay.pge.com
+X-SG-EID: 
+ =?us-ascii?Q?u001=2ERb20wszZUtdKDhObmLnM=2FuqgszrHSRnyckzVMpqJmlMiqj8klarRTKskQ?=
+ =?us-ascii?Q?ZKhVDwQ2NAstM3B209VJvk28ev3uXIzhGaZD0Qi?=
+ =?us-ascii?Q?52At62hM8Ka+zu48b6bM8yzxA3xYzFFr7CS81FK?=
+ =?us-ascii?Q?rtdXNVrqwPQonLbs9+Z4WL8PIhYByQBAR7V+Fl6?=
+ =?us-ascii?Q?dxtWu4Sf8R3CqpAEVal56LnB8Ys2LdHK7zhxYDi?=
+ =?us-ascii?Q?Q=3D=3D?=
+To: john.smith@gmail.com
+X-Entity-ID: u001.wvaQjiASfNxbMyZztkHdcw==
+
+<html>
+<head>
+	<title></title>
+</head>
+<body style="margin:0px">
+<p><span style="font-size:12pt"><span style="font-family:Aptos,sans-serif"><b><span style="font-family:Nunito"><img alt="" src="https://www.pge.com/assets/pge/images/kubra/NewDoc1.jpg" /></span></b></span></span><br />
+<br />
+<span style="font-family:Arial,sans-serif;"><span style="font-size: 10pt;">Dear Customer, </span></span></p>
+
+<p><span style="font-family:Arial,sans-serif;"><span style="font-size: 10pt;">We are pleased to let you know that your previously scheduled automatic payment for Pacific Gas and Electric Company (PG&amp;E) account ******1234-5 has been processed. Thank you for your payment.</span></span></p>
+
+<p><span style="font-family:Arial,sans-serif;"><span style="font-size: 10pt;">Confirmation Number: 101112 </span></span></p>
+
+<p><span style="font-family:Arial,sans-serif;"><span style="font-size: small;">Date of Payment: 09/22/2026 </span></span></p>
+
+<p><span style="font-family:Arial,sans-serif;"><span style="font-size: small;">Payment Amount:&nbsp;$358.12&nbsp;(includes $1.50 service fee)</span></span></p>
+
+<p><span style="font-family:Arial,sans-serif;"><span style="font-size: small;">Payment Account: ************1009 </span></span></p>
+
+<p><span style="font-family:Arial,sans-serif;"><span style="font-size: small;">Thank you for being a valued customer.</span></span><br />
+&nbsp;</p>
+
+<hr />
+<p align="center"><span style="font-size:8pt;"><span style="font-family:Arial,sans-serif;"><a href="https://u3581780.ct.sendgrid.net/ls/click?upn=u001.EUQpFTlaIvRxW4gOJtqIwRSWKVPzzwNTZCZpsSkwfp0-3DTJAD_zXNSC2irbuxOyLZ0dBOyh10-2BjYqR-2F2Pt-2F1wnHaeYw3YP-2FA4SRyx6X-2F1z1CM68jUzVThmBbf-2FaFCUzyqgMT-2FH5uQ42-2FuFi25VodBqJ1FL0m8bjmgDdwuuLBfHB2tgPvn1lRr9W6sb5WHpfvS4-2BNBJ-2BpTPXVYBExSgYnTm1i7zNQ76RxZSNmcV-2FrD-2ByN0zPzhaYk0JhUIgYpiEVTr0CVQxeA-3D-3D">pge.com</a>&nbsp; |&nbsp;&nbsp;<a href="https://u3581780.ct.sendgrid.net/ls/click?upn=u001.EUQpFTlaIvRxW4gOJtqIwXVC-2B9QX8hwAzSmDFTs4UMCabkI1ew-2BW-2BeWeXYmIH6dWH-2FYCZiAZkixE191gCKDvpg-3D-3DqRsr_zXNSC2irbuxOyLZ0dBOyh10-2BjYqR-2F2Pt-2F1wnHaeYw3YP-2FA4SRyx6X-2F1z1CM68jUzz0K4Mm2eAbkzZ3RSNKIViH-2F7-2FWXU-2FDJq6v6a5lEYRc3ci1jSbPERX6r51j5a8aqpvgjE2-2FRv-2FcXtBy0JmsPJqcsOElWN815b-2BjbUXoCDDJ1Jc4SrcrGaY7-2FZY6orNrBFVGauuYbGLV0ORa1OMdfixw-3D-3D">Privacy</a>&nbsp; |&nbsp;<a href="https://u3581780.ct.sendgrid.net/ls/click?upn=u001.pOh9NXLsbo207pa1IXdFMPebxZpPfjwmD4pa4CSJ-2BGLam3TVdth6ifP0XKaH4PgUfqjqWYk5kZRNd6LgAzR6E5H7d3Y3ATA7UJrdt-2BsxZqip1azNFf8XuTkt3gdVEXnrrXhs_zXNSC2irbuxOyLZ0dBOyh10-2BjYqR-2F2Pt-2F1wnHaeYw3YP-2FA4SRyx6X-2F1z1CM68jUz5ZN9-2Fi4phscI2Dkklfi2k2CaokHcOWdpGFZRlNRplCHE2bqU2TjKtgQthkvYfJ1Jr4BGN70rZ8-2BXmKpXRRADK2PXGyFxGcBVb0-2Fk9bjR3nB6zHyzIXpwPKKdhViusTI5usUzUMg0RhYfyHpfEKIdzw-3D-3D">Disclosure</a></span></span></p>
+
+<p align="center"><span style="font-size:8pt;"><span style="font-family:Arial,sans-serif;">You are receiving this email because of your notification preferences associated&nbsp;with billing and<br />
+payments.&nbsp; To stop receiving these emails, you may log into&nbsp;<a href="https://u3581780.ct.sendgrid.net/ls/click?upn=u001.EUQpFTlaIvRxW4gOJtqIwRSWKVPzzwNTZCZpsSkwfp0-3Dtbcx_zXNSC2irbuxOyLZ0dBOyh10-2BjYqR-2F2Pt-2F1wnHaeYw3YP-2FA4SRyx6X-2F1z1CM68jUzyg3arbpOeiTt2Cvpm1XONdOP6qqXmIabJudt2ZcD0Bdk6bq-2BTNaIqw4iD7R5HEMh-2FMsnwj50Jlr3Qb495Ywk1WJ7P7bF8YgI4ktwaKoxkq0jzhdbyAGAPzzeeL5ciChcsXLSQzJQJG5s-2FKcKRTOVwg-3D-3D">pge.com</a>&nbsp;and&nbsp;manage your<br />
+preferences or call 1-800-743-5000.</span></span></p>
+
+<p align="center"><span style="font-size:8pt;"><span style="font-family:Arial,sans-serif;">For inquiries, please do not reply to this email. Submit feedback via&nbsp;<a href="https://u3581780.ct.sendgrid.net/ls/click?upn=u001.EUQpFTlaIvRxW4gOJtqIwXYhtwQGqGs6P2pYV2qT1zv4up2vws-2F0Dbib5bnyIVmQRiXtM5WNlYDqjqQS13tsNxtKI7wG7Jgz8uKZHU2PmhOyf3RBYlM5uYhPfIP-2Fn7BkHYE4SwumP7x5r4T3Z53vRA-3D-3DeGNE_zXNSC2irbuxOyLZ0dBOyh10-2BjYqR-2F2Pt-2F1wnHaeYw3YP-2FA4SRyx6X-2F1z1CM68jUz5g4sRv9lA-2FnRZGUMcuDBPJJanbM3K-2B7VsupcwSuPJRNIyEBrEcSxFySxMkTZDfACXMv6YqQefUDY3Lv1IcDjyE1eJ2PSDx6wj-2BFypcFbGJ2FcxUJONSrpzRdjSfmaq3b8rbbZJLm4Mx8Z-2BqLiPCBgA-3D-3D">Contact Us</a>.</span></span></p>
+
+<p align="center"><span style="font-size:8pt;"><span style="font-family:Arial,sans-serif;">"PG&amp;E" refers to Pacific Gas and Electric Company, a subsidiary of PG&amp;E Corporation<br />
+300 Lakeside Drive, Oakland, CA 94612</span></span></p>
+
+<p align="center"><span style="font-size:8pt;"><span style="font-family:Arial,sans-serif;">@2026&nbsp;Pacific Gas and Electric Company.&nbsp; All rights reserved.<br />
+These offerings are funded by California utility customers and administered by PG&amp;E under<br />
+the auspices of the California Public Utilities Commission.</span></span></p>
+
+<p></p>
+<img src="https://u3581780.ct.sendgrid.net/wf/open?upn=u001.AuCVDARoKiJhhi12xhGPWuR4rMquuZpgcPYC3-2BbzCXscjBy9UPC3lWWhoruAST52aj79jNrBZ8QFTnkxXOLOrnYuBnPF-2B-2Ffd-2FxBLTvE-2B3t3xUSedM-2Bbhkn8rIHkgGJglORzG9HwGrNyMBAygnSdio3zHnyJaXtC-2Bf3lctU28SX-2FVyVXVHp758bwt2VkEAAmOahdnrLl6q5ueZcOFj5-2BswQ-3D-3D" alt="" width="1" height="1" border="0" style="height:1px !important;width:1px !important;border-width:0 !important;margin-top:0 !important;margin-bottom:0 !important;margin-right:0 !important;margin-left:0 !important;padding-top:0 !important;padding-bottom:0 !important;padding-right:0 !important;padding-left:0 !important;"/></body>
+</html>
+

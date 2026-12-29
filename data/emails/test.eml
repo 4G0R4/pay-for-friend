@@ -1,0 +1,120 @@
+Delivered-To: john.smith@gmail.com
+Received: by 2002:ad5:4ad0:0:b0:424:6c9d:9c2c with SMTP id n16csp7588293imw;
+        Thu, 26 Nov 2026 09:55:47 -0800 (PST)
+X-Received: by 2002:a05:622a:4d47:b0:55c:3b4b:45 with SMTP id d75a77b69052e-55d769eabe6mr420334781cf.24.1795715747551;
+        Thu, 26 Nov 2026 09:55:47 -0800 (PST)
+ARC-Seal: i=2; a=rsa-sha256; t=1795715747; cv=pass;
+        d=google.com; s=arc-20260327;
+        b=W3rxwSXgiZDKrgkllFDHUR5bRuzZcIw6/1CVvOahopC+UTmB2VauxLsJC129TjXiTu
+         Pplqzs6z7gbvjXVrta+sTWuYI32UEOVd08Pe2gq3OiqgPLoe2mO0WfeFudjjw3Y5B0w4
+         /eVyzrZrHsK7rOBbWYVUazOcjSzoakdcEGNjjWUMKL/XEvoy4hbefLdvAHx6cYsISm6W
+         RDVdjOBlNYU+plulpMok3da2rWCTjb58sYqsYfs8roLY4K55sLwKF/0lpzrIR2pJC6v9
+         Mfu6FNmCbFkwmWx6G58nGU9bRZj0HBB0teQszct2pG0WAIe9qOCpgcKzN3nqw0nz+bMN
+         jOpg==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=vB8ry6/AUrdgY5zqqWrUuB6qGPM0oe7GQuKIR2WBuP0=;
+        fh=YHIF/s4sk1wymxdSIRdOmKT2OGiuofOdAUBP3sdFOKg=;
+        b=cOSTkXBVS3UTfUawLtzELB3UTyZFt7qYOVFtU8KUSCwSycVgAEiowuYWB9srLt+Y8u
+         5K+7g3EXTDafoMy2i+PK/VRgaRj4qMj8EGhbIci+n1iMNysdoEZdEDuxUFGsepY0bXrO
+         HsWXga5VxkPRJKpZVMLMBiy3CFRwCbvCJ4uLdoUhoa/R51aF/iVSlm6Ez7hmhJv1cwUG
+         d2WbAnG1R7HSc/FnIghfZAxmozWzZIylKE4divQtj1hf0533IqZDgd6j+WIQQsv2cviE
+         IcDJ8ZVuZOW8r94/T0UUj1atVsCqtANDIaX7WX0OWwlOAStJ3mLOe6g0/M2lBLUkb45J
+         HYKQ==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b=IK97oWDk;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of john.sender@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=john.sender@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+Return-Path: <john.sender@gmail.com>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id d75a77b69052e-55d788807e6sor16447931cf.8.2026.11.26.09.55.47
+        for <john.smith@gmail.com>
+        (Google Transport Security);
+        Thu, 26 Nov 2026 09:55:47 -0800 (PST)
+Received-SPF: pass (google.com: domain of john.sender@gmail.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b=IK97oWDk;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of john.sender@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=john.sender@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+ARC-Seal: i=1; a=rsa-sha256; t=1795715747; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Kqm+DC0ApW4Kg+9pFztcFon5r0NzZAMSHk3eMRhAFmIH2siWo/dhQZCU1MJe8rY6wN
+         O1ECt9Qx4S2uAQ+Px56v6Z/1Y2YUjcf/prc3HkpXgFcRL37rAoWPXqTZ6Oxu4Q/EoceB
+         5Vu+omA6dzN9HDkCpydT9Xfkm9NRRy9m+DUorYPUx9zEO84GagaOSoGqV2ITxGw7wD15
+         T/vmMkSp3MKAcsHuB/mtz2j2toyEKOWJv4ZzDJnxvrB0D/f54B0OaZEsq2bRS8IDIRUX
+         0hQ2TJta/rksqIRUDIBT6wP5WDcQHaahJiOqetXb2ze8o7zCXXLpwbalZPoMFTzDM76R
+         2PFw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=vB8ry6/AUrdgY5zqqWrUuB6qGPM0oe7GQuKIR2WBuP0=;
+        fh=YHIF/s4sk1wymxdSIRdOmKT2OGiuofOdAUBP3sdFOKg=;
+        b=XJZULhmTV8Fuc8PKfBFZ9iWYr0qV9rlPehZJDYHkeaCbFvsw7O7izuRjJfpo5uHJ5W
+         RysUGU5/9WC1aLTdSnP/8Csp9weOWpNbn0yFMwafFx8kkaR6EO0PFemygBCTc83QZMaX
+         cH53jiWPaugQVKiboP/7g9JJ7b96Y44Z8irZxZICLdk1lhwXmeaeuZGuXma9To2yg1DX
+         flsdb52HetcP5t1g4CfkmQaosiZIlTa/toYKIu+FXh3LFBBytBJ6V7nEj8GQGXp/yno0
+         V8c1bB8zzSfVMP1mFtMffujqyZlJ2RSvmEjkB/77ZcPO6andTTxY+OjY0wmi0sBXNkHG
+         Y2uQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795715747; x=1796320547; dara=google.com;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=vB8ry6/AUrdgY5zqqWrUuB6qGPM0oe7GQuKIR2WBuP0=;
+        b=IK97oWDklCmkuJAjFxzdHi0/q9PugvPqWFco2CmwKKwtiEm9FcaBuHqYm2irFW8VUU
+         cRIu+r+ckqTJIFI8GZdFzkUKvTZWfY5/MGBRqyf/EekqVHdKB+o8tY4o4Bs8WlXtg3tI
+         wPvI2QbYPK48ZVUxDuzoNvpZL2Zvlm9aZDAW3New4R0MiegbV5vKpSaWwZQIQdtfnDgV
+         k1DiXyj5FD9LstlP17XcDqIvtwbx1xWbBNRj1cRU7Uv8n4HUvs60Jt/AG9kvHCipeph9
+         bsMiIyfNLEUtDf8haBwnrE3wZUAFK2VhNRxmlk3h3h1gIEW0ZdMsIemoj4cWaQc1y3bq
+         Tm8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795715747; x=1796320547;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vB8ry6/AUrdgY5zqqWrUuB6qGPM0oe7GQuKIR2WBuP0=;
+        b=yb5zxLOruEcDeC4ixONI44edH9PXmGaJdRbW15mxSmoeF0YPSiNKt3zB1Osf305Cc5
+         PTcejao5IqmM1N5AMZb4YkKDcFNRI+Ik9ZVHnmmg3rzm0rzIYXw90fUGQUqgYZo7x1tG
+         Uzbmo3vuxFRahA5SguvwNc52k5H75l3q8/HAboJSKdr3J1HmRGPPRQIPRz9hFQD1mXjS
+         zW0ilfgaFHsf7FBLyZJCI1YerWWN0w/+b4Q0jO9I9hY3ijmeC0226f8yEqay8T3a+q7B
+         8fyD6zMKODjzIaTIOqyfh3S4qoEIC9qamtu9FlrlQaKEBKR7zVZjJD1IT0jDxGmkz6wm
+         DLsA==
+X-Gm-Message-State: APuU4Z//GORFcAQwPsxmDxodnVf3yKKWbdaka6umkVllbyMUTD+C741S
+	VCPpo+QWvtQVjEFS8wDZVbM8wBZTNrJdYUSAUwqgtDZeiTtM4/gWz4TAxQi2c/PuiiKctv+lJ/+
+	L5WcSbBrA2kR8KeHry9PaCPnDpU8/7I+ohA==
+X-Gm-Gg: AZFdTZe6W//Dc/CXl8JCOOKhONXhWEdoPW78uE2LRNoAScpRPeJuLprpEll9yCefoit
+	MIip4tyltgH9HFePsj8e3m/RoIRtq346QbtnnbYDGb6L5hRdGbjXybeGXvVBivagHrUglrWbM10
+	FN/R+s8iM/XiF4d+EomNjaapBN4EjdWzMSdN3+n/0TirCpsdZD3hDZ04BTOyK7k4YmpakVEHW+x
+	OhNeSPL8CeccYAh2aJa8HBfxET2zxpseu57pNdt4893UzLxcq+7MtLsVNOFpeKGm2S8dsru6LEw
+	7u7KrPcijp+9rKBVlgXXwClyQpIGfqj6LD1t4Zu/ti0PN/CvG60A3DQpNsOPLNSxB9g9WUTk3jf
+	jEsfppaWo3XNqVkerX1rT8jFrsAJaF+vq9YVubvaV0yHjQsQy5fR7wvpnIXDFftuMq15Be55xzm
+	dbw1ZmRi9I5cbo+gUnEk4F1CECdX/ZexFN6j2mpgXc03tHWxAnzMs7yrVArgzPkDGGjMiT9h8=
+X-Received: by 2002:a05:622a:5984:b0:54f:863d:92c5 with SMTP id
+ d75a77b69052e-55d76a8a4f0mr413282581cf.68.1795715747129; Thu, 26 Nov 2026
+ 09:55:47 -0800 (PST)
+MIME-Version: 1.0
+From: John S <john.sender@gmail.com>
+Date: Thu, 26 Nov 2026 09:55:21 -0800
+X-Gm-Features: Aa3M54qKIj1vHoryjVp6q6vb4Zr7bM8qJ8z-iq_RBhXEqur5BXeeSTMYN8xXsCU
+Message-ID: <CAB-zMXm-z14z0GysN4_R=q8xYyfaw4QDnu9dhzq_psqe7d9Rug@mail.gmail.com>
+Subject: Test
+To: =?UTF-8?B?Sm9obiBTbWl0aA==?= <john.smith@gmail.com>
+Content-Type: multipart/alternative; boundary="00000000000039afab066131a7dd"
+
+--00000000000039afab066131a7dd
+Content-Type: text/plain; charset="UTF-8"
+
+Successfully charged you $99.99
+End of test ;-)
+
+--00000000000039afab066131a7dd
+Content-Type: text/html; charset="UTF-8"
+
+<div dir="ltr">Successfully charged you $99.99<div>End of test ;-)</div></div>
+
+--00000000000039afab066131a7dd--

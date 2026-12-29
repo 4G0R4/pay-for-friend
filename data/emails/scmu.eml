@@ -1,0 +1,182 @@
+Delivered-To: john.smith@gmail.com
+Received: by 2002:a05:6e04:2983:b0:412:9873:4294 with SMTP id cd3csp1198300imd;
+        Tue, 27 Oct 2026 21:28:19 -0700 (PDT)
+X-Received: by 2002:a05:6a21:104:b0:3e1:4215:f535 with SMTP id adf61e73a8af0-3e902097166mr1057887637.4.1793161698913;
+        Tue, 27 Oct 2026 21:28:18 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1793161698; cv=none;
+        d=google.com; s=arc-20260327;
+        b=mZuk7tJXwc69M7fHGTtiZsLXY9bvgdgNyX3TxsWbIHL2LpuMfxKRc3zAfpyoARzuM8
+         dhZjlbNOuphhUpI1ONxgFEmILIDp1edrfo1e9egdhpAO2ENh/DHZi3puhiJbs+tZ1fNb
+         4Ebl++Lm6qLQP1OodryXnCovIayv8p7wrHKyyvK7YBPcC+UDVDblfN9AgX2JjsrUTi2l
+         SQnLfpQw0EVT5/+I80gx8RmqWGfkHaMWcW/dkQBbp8LaCnrehplStG6G1khL6FDa/eH9
+         R2Sn2usf8OBS6Z4inkHRcs5ncLpqiWgmAPx/WxnaoCQuE+1LEoR6uFWkG2wqI00pp67G
+         lsIw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:reply-to:sender:message-id:to:from
+         :subject:mime-version:date:dkim-signature:dkim-signature;
+        bh=xL4XlA9t3/nhY7gYSmajB3qSZ4eOjgTji/vF2Q+ZJ+8=;
+        fh=Wd4GTIzlM+Q1PbEvy5jlSf12FpzcZoeTbn6Qcd0H43Q=;
+        b=lgF2djcAdb8mWEttXe91wBuRvUAhH3F/y0G6cjCy9H8ksnfKSeEP13Fa5cd1LMZChq
+         OUBtdP6+n9fwXhmKJk9dXGHzKa8Hy4/mvsMHE/8x8ZSdptX6NOEw+0poppW+0IAX1Knv
+         SVqeCZcYvnsGoUfbuNmr86y4d1l2kigSOCo0rcw/E6E7rKb1lK3FjAjl1L2wwtUFAxHC
+         1V6hBW9m+aHEmYTiEuX5LI9Uf9C7U7/Wkvr55BxF6ySYZ0Ngjk/uoK9/u7c12hFS3hhZ
+         wFPgsyfvW5CZHqlDk4nB4W+NLeXKEBIPcPyCO1ZIwuSNvxaWRW9jeXBRS5bXcG0AE97V
+         cAxw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@mgi4.utilities.santacruzca.gov header.s=smtp header.b=XNadkJhY;
+       dkim=pass header.i=@mailgun.org header.s=mg header.b=l+t2903h;
+       spf=pass (google.com: domain of bounce+e0d743.8ec8e5-john.smith=gmail.com@mgi4.utilities.santacruzca.gov designates 159.135.235.171 as permitted sender) smtp.mailfrom="bounce+e0d743.8ec8e5-john.smith=gmail.com@mgi4.utilities.santacruzca.gov";
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=utilities.santacruzca.gov
+Return-Path: <bounce+e0d743.8ec8e5-john.smith=gmail.com@mgi4.utilities.santacruzca.gov>
+Received: from mg-235-171.paymentus.com (mg-235-171.paymentus.com. [159.135.235.171])
+        by mx.google.com with UTF8SMTPS id 41be03b00d2f7-cd8ccc8279esi15711266a12.128.2026.10.27.21.28.18
+        for <john.smith@gmail.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Tue, 27 Oct 2026 21:28:18 -0700 (PDT)
+Received-SPF: pass (google.com: domain of bounce+e0d743.8ec8e5-john.smith=gmail.com@mgi4.utilities.santacruzca.gov designates 159.135.235.171 as permitted sender) client-ip=159.135.235.171;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@mgi4.utilities.santacruzca.gov header.s=smtp header.b=XNadkJhY;
+       dkim=pass header.i=@mailgun.org header.s=mg header.b=l+t2903h;
+       spf=pass (google.com: domain of bounce+e0d743.8ec8e5-john.smith=gmail.com@mgi4.utilities.santacruzca.gov designates 159.135.235.171 as permitted sender) smtp.mailfrom="bounce+e0d743.8ec8e5-john.smith=gmail.com@mgi4.utilities.santacruzca.gov";
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=utilities.santacruzca.gov
+DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=mgi4.utilities.santacruzca.gov; q=dns/txt; s=smtp; t=1793161698; x=1793168898;
+ h=Content-Type: Content-Transfer-Encoding: Reply-To: Sender: Sender: Message-Id: To: To: From: From: Subject: Subject: Mime-Version: Date: X-Feedback-Id;
+ bh=xL4XlA9t3/nhY7gYSmajB3qSZ4eOjgTji/vF2Q+ZJ+8=;
+ b=XNadkJhYgI673gtHS8wwROMAhrEJ0GYxIxo7SFuyrDUt4N2FA7BCvc3vJNbZdFDDoj7xun0cpguk1L1tvfbkQpjqfIQQb+rPULCJvw8Yo4+WECQoQuKzZ7a0FWU1m7r18tDCFI/zXdPK/F+FRn5Y68xOIuxj0Ck2i4o1CL/ajU1uuxHGGx1ijiBsd7LaE0CkevAU6uoICZiU0B8dolI0jNUF0eval48GetPP0FQ+3fLnLu1VLuvGFkyfn515UCdVY0OOIogfBHz2nvKl0SXLekgbYhBaIOE2IfyJEZdI0V+gO5XE1w4qWyyLRbkD03h67BT4sLcwJvNqSrmVvHHiwg==
+DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=mailgun.org; q=dns/txt; s=mg; t=1793161698; x=1793168898;
+ h=Content-Type: Content-Transfer-Encoding: Reply-To: Sender: Sender: Message-Id: To: To: From: From: Subject: Subject: Mime-Version: Date: X-Feedback-Id;
+ bh=xL4XlA9t3/nhY7gYSmajB3qSZ4eOjgTji/vF2Q+ZJ+8=;
+ b=l+t2903hBPLGpNKwz9LNNzKZhdfxivtn3uUT3RWRkcw1X0Eodr+drACOoO6xdmDVa8ckCRVLZoGuEoW8ycAbUx68yaast2gDbLM7FKA0STL7IrgbrWJrc8VIQZ6izCvEcHC5QtYb0DZ21MhXwBZrX2qwKD+Sqsg6U0ZBHL/aeKw=
+X-Mailgun-Sid: WyI3NWI3ZSIsImpvaG4uc21pdGhAZ21haWwuY29tIiwiOGVjOGU1Il0=
+X-Feedback-Id: postmaster@mgi4.utilities.santacruzca.gov::6aa2f3ef613d5285678972cf:mailgun
+Received: by 02ff23124243e7200e19740f6ed54fea55528df1fd092a796a2b80e44d440fe1 with HTTP
+ id 6ae179e29b1e654003c1f3d8; Wed, 28 Oct 2026 04:28:18 GMT
+X-Mailgun-Sending-Ip: 159.135.235.171
+Date: Wed, 28 Oct 2026 04:28:18 +0000
+Mime-Version: 1.0
+Subject: Payment Email for Santa Cruz Municipal Utilities
+From: scmu@utilities.santacruzca.gov
+To: john.smith@gmail.com
+Message-Id: <2050097848.14154.1793161697949.JavaMail.appusr@tomcat-cp-2>
+Sender: scmu@utilities.santacruzca.gov
+Reply-To: scmu@santacruzca.gov
+Content-Transfer-Encoding: 7bit
+Content-Type: text/html; charset=ascii
+
+ <html>
+ <head></head>
+ <body>
+  <table border="0" cellpadding="0" cellspacing="0" width="600"> 
+   <tbody> 
+    <tr> 
+     <td class="mobileBanner"><img src="https://www.paymentus.com/wp-content/uploads/2019/10/Paymentus_Blue_Logo.png" style="width: 600px"></td> 
+    </tr> 
+    <tr> 
+     <td style="padding: 0px 0px 0px 0px" id="mainContentTD"> <h1 style="text-align: left ; font-family: &quot;arial&quot; , &quot;helvetica&quot; , sans-serif ; color: rgb(35 , 114 , 185) ; font-size: 32px ; line-height: 34px ; margin: 10px 0px ; font-weight: normal"> Payment Email for Santa Cruz Municipal Utilities</h1> 
+      <div style="font-family: &quot;arial&quot; , &quot;helvetica&quot; , sans-serif ; font-size: 15px ; text-align: left ; margin: 0 0 18px 0 ; font-weight: normal"> 
+       <table width="600"> 
+        <tbody> 
+         <tr> 
+          <td colspan="2"> 
+           <table width="100%"> 
+            <tbody> 
+             <tr> 
+              <td> <p><strong>Dear JOHN SMITH, </strong> <br>We are pleased to confirm your payment with Santa Cruz Municipal Utilities Biller. Below is the summary of your payment transaction. Your payment has been received and will be reflected in your account within 24 hours of the payment date shown. Thank you for your continued relationship with Santa Cruz Municipal Utilities Biller.</p> </td> 
+             </tr> 
+            </tbody> 
+           </table> </td> 
+         </tr> 
+         <tr> 
+          <td width="30%"> <p>Confirmation number:&nbsp;</p> </td> 
+          <td> <p><strong>200734285107</strong></p> </td> 
+         </tr> 
+         <tr> 
+          <td width="30%"> <p>Payment date:&nbsp;</p> </td> 
+          <td> <p><strong>Oct 27, 2026</strong></p> </td> 
+         </tr> 
+         <tr> 
+          <td width="30%"> <p>Payment amount:&nbsp;</p> </td> 
+          <td> <p><strong>697.11</strong></p> </td> 
+         </tr> 
+         <tr> 
+          <td width="30%"> <p>Processing fee:</p> </td> 
+          <td> <p><strong>0.00</strong></p> </td> 
+         </tr> 
+         <tr> 
+          <td width="30%"> <p>Total amount charged:&nbsp;</p> </td> 
+          <td> <p><strong>697.11</strong></p> </td> 
+         </tr> 
+         <tr> 
+          <td width="28%"> <p><strong>Contact Information </strong></p> </td> 
+         </tr> 
+         <tr> 
+          <td width="30%"> <p>First name:</p> </td> 
+          <td> <p><strong>JOHN</strong></p> </td> 
+         </tr> 
+         <tr> 
+          <td width="30%"> <p>Last name:&nbsp;</p> </td> 
+          <td> <p><strong>SMITH</strong></p> </td> 
+         </tr> 
+         <tr> 
+          <td width="30%"> <p>Daytime Phone Number:&nbsp;</p> </td> 
+          <td> <p><strong>(555)555-0123</strong></p> </td> 
+         </tr> 
+         <tr> 
+          <td width="30%"> <p>Email:&nbsp;</p> </td> 
+          <td> <p><strong>john.smith@gmail.com</strong></p> </td> 
+         </tr> 
+         <tr> 
+          <td width="28%"> <p><strong>Account Information </strong></p> </td> 
+         </tr> 
+         <tr> 
+          <td width="30%"> <p>Payment type:&nbsp;</p> </td> 
+          <td> <p><strong>Utilities Bill</strong></p> </td> 
+         </tr> 
+         <tr> 
+          <td width="30%"> <p>Account number:&nbsp;</p> </td> 
+          <td> <p><strong>654321</strong></p> </td> 
+         </tr> 
+         <tr> 
+          <td width="30%"> <p>Zip Code:&nbsp;</p> </td> 
+          <td> <p><strong>90210</strong></p> </td> 
+         </tr> 
+         <tr> 
+          <td width="30%"> <p>Payment method:&nbsp;</p> </td> 
+          <td> <p><strong>E-Check</strong></p> </td> 
+         </tr> 
+         <tr> 
+          <td width="30%"> <p>Date due:&nbsp;</p> </td> 
+          <td> <p><strong>Nov 18, 2026</strong></p> </td> 
+         </tr> 
+         <tr> 
+          <td width="28%"> <p><strong>Payment Method Information </strong></p> </td> 
+         </tr> 
+         <tr> 
+          <td width="30%"> <p>Account type:&nbsp;</p> </td> 
+          <td> <p><strong>Checking Account</strong></p> </td> 
+         </tr> 
+         <tr> 
+          <td width="30%"> <p>Account holder name:&nbsp;</p> </td> 
+          <td> <p><strong>John Smith</strong></p> </td> 
+         </tr> 
+         <tr> 
+          <td width="30%"> <p>Account number:&nbsp;</p> </td> 
+          <td> <p><strong>********5200</strong></p> </td> 
+         </tr> 
+         <tr> 
+          <td width="30%"> <p>Routing number:&nbsp;</p> </td> 
+          <td> <p><strong>*****0358</strong></p> </td> 
+         </tr> 
+         <tr> 
+          <td width="30%"> <p>Bank name:&nbsp;</p> </td> 
+          <td> <p><strong>BANK OF AMERICA, N.A.</strong></p> </td> 
+         </tr> 
+        </tbody> 
+       </table> 
+      </div> </td> 
+    </tr> 
+   </tbody> 
+  </table>
+ </body>
+</html>

@@ -1,0 +1,209 @@
+Delivered-To: john.admin@example.com
+Received: by 2002:a05:66bc:80c1:10b0:36c:b1b1:6fce with SMTP id l1-n1csp7396477geo;
+        Thu, 26 Nov 2026 10:26:54 -0800 (PST)
+X-Forwarded-Encrypted: i=4; AL+hErFzKTCkpBcgIiFZtYQqQXRUiay2pqu14MHTa/0KmCsQmqYlb/xMi8jZaJIE/MoexPxW@example.com
+X-Received: by 2002:a05:6808:13d5:b0:572:dc48:b773 with SMTP id 5614622812f47-57a06b1d9bamr24172510b6e.1.1795717614676;
+        Thu, 26 Nov 2026 10:26:54 -0800 (PST)
+ARC-Seal: i=3; a=rsa-sha256; t=1795717614; cv=pass;
+        d=google.com; s=arc-20260327;
+        b=K6p0+GoMiqAXwZVEGBIonOQF/N736k+i9Kv5yfBnfTyL0wcUiEj5354N92mvMGkyIA
+         thLpLS1tcscRE9xDkyGyJ1eZuf5+mqzMTTrRKGuiZ98jfJ+BO7r4fkUthvDIpDJT6ZvK
+         Lokj8m2oi6KmJJUzu3W2LbiYci6DoMwRGs1XDM0i4/JB1rAYbHg6M+ZNnAbXt3S/iFJv
+         qGy42iWrk8NTC5YZXXClnTX+ynYBrbqntD9cuTRAKl0m5n/VxPENcp14Qic1ELWTF/nS
+         YO+phLNOib+7cAVFvqj500W6Yb1lUnJOBnvgp6QpNlVYEqpQR2zsJNtsC1RvC3XbPSFU
+         IzLw==
+ARC-Message-Signature: i=3; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:from:subject:message-id:date:mime-version:dkim-signature
+         :feedback-id:dkim-signature:dkim-signature;
+        bh=Hug//nIHVHpTLZ11xKIOeIqwwGgG0ffiiFZKUB9OCWc=;
+        fh=d5KKre21/DZw4CRvMqN9CaYuKfQyYVJsrEeByMnQitM=;
+        b=jv5Eu1KRvEOn2aSKfmuH0A5F3EO1RuurpM0j9uSwGesA8xOF8uaoqarQpkaUSRu5QJ
+         fFPISqagy4mVFr+ej2OyUPfnKrNvvL5vbbqFl+cBAfhAvCGW1pZ5Rm/gmRL/2wxa4uOY
+         VmvFMGt/lgzZ8+8nR4dbEP9RFDXR6AaWIGGBPxuhSLCPXWaLahIpRfWZ1pMULdSLFZIu
+         pmM2yYJO/ZyA2zJ+Ux8p0eXGMuzKjerxskxqzHYGED8WoAZMAXreNKYoLlaHn1SrOcpE
+         DLvyLSUiX8C5QbZ2CfGRQiQFxlct1GOUybQMstZ1wnkjwAks8paU8gSjBR43/CBTNOjM
+         b2VQ==;
+        dara=google.com
+ARC-Authentication-Results: i=3; mx.google.com;
+       dkim=pass header.i=@payforfriend.com header.s=cf2024-1 header.b=FlloBSUV;
+       dkim=pass header.i=@cloudflare-email.net header.s=cf2024-1 header.b=JjtipK1H;
+       dkim=pass header.i=@google.com header.s=20260707 header.b=c4QPitji;
+       arc=pass (i=2 spf=pass spfdomain=google.com dkim=pass dkdomain=google.com dmarc=pass fromdomain=google.com);
+       spf=pass (google.com: domain of srs0=gg1o=pj=google.com=forwarding-noreply@payforfriend.com designates 104.30.8.22 as permitted sender) smtp.mailfrom="SRS0=gG1O=pj=google.com=forwarding-noreply@payforfriend.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com;
+       dara=neutral header.i=@example.com
+Return-Path: <SRS0=gG1O=pj=google.com=forwarding-noreply@payforfriend.com>
+Received: from i-cc.cloudflare-email.net (i-cc.cloudflare-email.net. [104.30.8.22])
+        by mx.google.com with ESMTPS id 5614622812f47-57a34259888si27884044b6e.32.2026.11.26.10.26.54
+        for <john.admin@example.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 26 Nov 2026 10:26:54 -0800 (PST)
+Received-SPF: pass (google.com: domain of srs0=gg1o=pj=google.com=forwarding-noreply@payforfriend.com designates 104.30.8.22 as permitted sender) client-ip=104.30.8.22;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@payforfriend.com header.s=cf2024-1 header.b=FlloBSUV;
+       dkim=pass header.i=@cloudflare-email.net header.s=cf2024-1 header.b=JjtipK1H;
+       dkim=pass header.i=@google.com header.s=20260707 header.b=c4QPitji;
+       arc=pass (i=2 spf=pass spfdomain=google.com dkim=pass dkdomain=google.com dmarc=pass fromdomain=google.com);
+       spf=pass (google.com: domain of srs0=gg1o=pj=google.com=forwarding-noreply@payforfriend.com designates 104.30.8.22 as permitted sender) smtp.mailfrom="SRS0=gG1O=pj=google.com=forwarding-noreply@payforfriend.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com;
+       dara=neutral header.i=@example.com
+DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=payforfriend.com; c=relaxed/relaxed;
+	h=To:From:Subject:Date:Feedback-ID:from:reply-to:cc:resent-date
+	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1795717614; x=1796322414; bh=
+	Hug//nIHVHpTLZ11xKIOeIqwwGgG0ffiiFZKUB9OCWc=; b=FlloBSUVErMtMBoU4wRqp5Ssrfm
+	XQJm2rKt0YSR9mVZoy2Ntf3yiFBmKeWPMQDjsFEVW0fu01yGLAT3733pmgI2/ldGd656Wm3CQWI
+	pEV2b36e/Dr6sP6VCS3t5RWLZEwb1YWhR3mbRp+PcG5WFAoODOV71ojluIKNNRX8IC/vn4FSOY+
+	TyyfPqZ8DS+N3zXxczSJGgMg5sHpEl0s1YrL+XCHAQb5A1f2iO4EsalG/WLwJotczWI7kSsFMG4
+	Rpo//pXrjT+HpICXia9XadMrmftJHpuTuoepGMb7OdhDMaBIoSqfdKzESCauONq2EMG5KRzXQTG
+	xA3DNDGMB52b7QQ==;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-email.net; c=relaxed/relaxed;
+	h=To:From:Subject:Date:Feedback-ID:from:reply-to:cc:resent-date
+	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1795717614; x=1796322414; bh=
+	Hug//nIHVHpTLZ11xKIOeIqwwGgG0ffiiFZKUB9OCWc=; b=JjtipK1HKD80GSF5jZZI/TdKey9
+	olQEzSjjuqS4fhIH3x6PwBvrbmhVSrVfoy4lmL6RcJuo71ATC7Qi4Ea3kYkld2YNwDjZNl1YTeF
+	ElnLw9UzUACXjj9SnvKuTeF6WZEoBmW0YlP8EWlrgl2NMNCGhT/lZNCTQTAvrH+g7505U1W4rcT
+	aQpZKPbC6QjFXLCDCFnhVx8ApzYygZstVmIpcJF+AJ7j/r0CTizQ+ncpKYo/gIHWQtOhArqkoTs
+	0WFLOtNC203H1yo8MvEkuHDJsjnao14fS1eqK1bswONTXAmnzk+Om/fL6f85gGdA3nUQlyXO9/b
+	7Ho6sYFBpRytWgQ==;
+X-Forwarded-To: john.admin@example.com
+X-Forwarded-For: bills@payforfriend.com john.admin@example.com
+Feedback-ID: payforfriend.com:1:1:Cloudflare
+Received: from mail-oi1-x236.google.com (2607:f8b0:4864:20::236)
+        by cloudflare-email.net (cloudflare) id k7gBRSfORcGt
+        for <bills@payforfriend.com>; Thu, 26 Nov 2026 18:26:52 +0000
+ARC-Seal: i=2; a=rsa-sha256; s=cf2024-1; d=cloudflare-email.net; cv=pass;
+	b=AabaYS+1YafnRT5A+I/iqq+YuOv/iSs7Wungpse+T87LlL2r/8M8zthZDckte8N30VU04V2GP
+	saIuWUPmIiPKHW/fzWF0RrOvZ5g2iuYhs2OKzGqIal0NN7yoLIEZGnKoKfrdpbvbtbBlk8txKKF
+	5xfiJzCVTvXc8AXGspEg9a8o7k3mZHVcw+Bkj+r/NGjYxERRQQe2R66FayXXSP4uufPY/0O+/LZ
+	wBdLt82wXSGMqV6Z0ogziKFOp1YuPJclxzyANbhRkoGn57adiJPtXHWQaagmEgip7HZ/y6g0fwb
+	jtAX4mE+cL5/o4WO8pJ7h4gLNl6cCeNpo6q+lmZ7Ac/A==;
+ARC-Message-Signature: i=2; a=rsa-sha256; s=cf2024-1; d=cloudflare-email.net; c=relaxed/relaxed;
+	h=To:From:Subject:Date:from:reply-to:cc:resent-date:resent-from:resent-to
+	:resent-cc:in-reply-to:references:list-id:list-help:list-subscribe
+	:list-post:list-owner:list-archive:otp-token:otp-token; t=1795717613;
+	x=1796322413; bh=Hug//nIHVHpTLZ11xKIOeIqwwGgG0ffiiFZKUB9OCWc=; b=MeqYPCpPOO
+	vgX+XIfvkrdS7nE8xHjMT926+/Tv5YyoTeFn8IC4ShbQ09u/HESEQzu1xeHR4TA8J/gU2lTqMkS
+	q1sfxeT3b2Qd6VwP8SryZmfVaKnpRgjhuxxMZd5LvAFZLHM7H2ndcug0W9SqHopFwunhmBtYhxA
+	d3kyTnM6WH+cJM7IAQ3jE8MFkcCvh8ZtKC7/KHgrrAQfhDg2UdU9eXImawh6A4YMJhHUwUqkn3G
+	A/JyrhwILLFgzoUFFfBPDqln3mFvO86+7aRqpoJHE5CRKgzUYkWdH4uBcf3YTGsWAKjXQ0fB7Ta
+	I5JT91vy74vdoQqtUbRLHET5m2Mk9hgA==;
+ARC-Authentication-Results: i=2; mx.cloudflare.net;
+	dkim=pass header.d=google.com header.s=20260707 header.b=c4QPitji;
+	dmarc=pass header.from=google.com policy.dmarc=reject;
+	spf=none (mx.cloudflare.net: no SPF records found for postmaster@mail-oi1-x236.google.com) smtp.helo=mail-oi1-x236.google.com;
+	spf=pass (mx.cloudflare.net: domain of forwarding-noreply@google.com designates 2607:f8b0:4864:20::236 as permitted sender) smtp.mailfrom=forwarding-noreply@google.com;
+	arc=pass smtp.remote-ip="2607:f8b0:4864:20::236"
+Received-SPF: pass (mx.cloudflare.net: domain of forwarding-noreply@google.com designates 2607:f8b0:4864:20::236 as permitted sender)
+	receiver=mx.cloudflare.net; client-ip=2607:f8b0:4864:20::236; envelope-from="forwarding-noreply@google.com"; helo=mail-oi1-x236.google.com;
+Authentication-Results: mx.cloudflare.net;
+	dkim=pass header.d=google.com header.s=20260707 header.b=c4QPitji;
+	dmarc=pass header.from=google.com policy.dmarc=reject;
+	spf=none (mx.cloudflare.net: no SPF records found for postmaster@mail-oi1-x236.google.com) smtp.helo=mail-oi1-x236.google.com;
+	spf=pass (mx.cloudflare.net: domain of forwarding-noreply@google.com designates 2607:f8b0:4864:20::236 as permitted sender) smtp.mailfrom=forwarding-noreply@google.com;
+	arc=pass smtp.remote-ip="2607:f8b0:4864:20::236"
+X-CF-SpamH-Score: 0
+Received: by mail-oi1-x236.google.com with SMTP id 5614622812f47-563a0462094so3480649b6e.1
+        for <bills@payforfriend.com>; Thu, 26 Nov 2026 10:26:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795717612; cv=none;
+        d=google.com; s=arc-20260327;
+        b=os82Tgh5H7yh3039wesbNMaW42+fxar3JLJMuUHiw47L3T38RTK6/1LL2dXutibpwf
+         dUwCTTS+962r8kVKUVNTcy7XTOKkykZ6pPwVU6iivy4fOAaM6iyVgcbITdp+i0c36jKb
+         MA1N0KY4BTaJ2FB3R/++wcJA0OmPgFBcoWCxPQbHx61prMSEGl6lcUW1/hXcwbXg8pkn
+         hzvn/q4z7UfBVHAYkG4qo+NI4z1xYMSgsDs+JZQem0kaRgfC4rNh8JF8TPHiagIL/RHn
+         emH2zRz0I720fZ0+EVaovcO/kKYQUaEZagnxkbtcEzjSQEbP1jq9ijF0NT//i+OP10iU
+         UI4Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:from:subject:message-id:date:mime-version:dkim-signature;
+        bh=Hug//nIHVHpTLZ11xKIOeIqwwGgG0ffiiFZKUB9OCWc=;
+        fh=d5KKre21/DZw4CRvMqN9CaYuKfQyYVJsrEeByMnQitM=;
+        b=MSuaxT4jxS6c/oKCQgMdAtF04s+Bo8m8otC302K8EoAgkCymQc/NSksYFDkosW9UUc
+         3nCwo7PTi/sglPRgcpUVdUBBANPZl3UH5q/bwFKOnSqk0j6Fr+YnaT+scxQLKRg73/kq
+         RTobWIsUOAgVYIH5hk23TmZwIiNOJx+i35yinv97Y7x5Z1xBlYvubneXwZmX+Dfvaz+/
+         OSof0hAYvogihg89tMN3OZvy19lrOMIcYHPG4uT1eA8OfJ7y5mW9SroVV0S1M9Y9+Vgo
+         Ozpgt4/rJ2iTA+nj3PRLLliuYBX3/xP7zh1+2REvDqpzRd5tM2oH9Rdr+b6oJso0oPR+
+         FU0w==;
+        darn=payforfriend.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1795717612; x=1796322412; darn=payforfriend.com;
+        h=content-type:to:from:subject:message-id:date:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=Hug//nIHVHpTLZ11xKIOeIqwwGgG0ffiiFZKUB9OCWc=;
+        b=c4QPitjiA0eNkaMAXSbPI4adgDpmpvXW/iW8TWxCjx0i8xh2pQ0FJnK+rjsSj1uKNO
+         Alv0QbLjKJzEW8U0cPfBvsqnXykpNWd2jrIzkmIpfyTi8BX9JGlI8ie6I5XVV3cXfp82
+         DaAJjpdjAgRp5+7cn253vP4lpwukYrY172qAHlvFIw3Jl0P1vFBmrsT01ab+y846a0lg
+         qPw1c0TUCg6MXnSWm0vOtpKvxxZB40ocFbT7K9FF5gv/tXWiuZsnV4w04uZKUymoK1DX
+         NM3bHtHfXRMGJmxR+/QhkLJRfexCN5N+OAdgGulA0+UlGQjqxSKHL/GkzbtgJ/8D93gD
+         rOvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795717612; x=1796322412;
+        h=content-type:to:from:subject:message-id:date:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Hug//nIHVHpTLZ11xKIOeIqwwGgG0ffiiFZKUB9OCWc=;
+        b=CO+fHWyQOndzvyi7RCvl/JO5UgcV9tWbLr7VBXGsMC2hnhGNfzYB6LeMqNj9v3V8sx
+         FdLVSfaBYIsTva6NI1s8zkP+GvHEV9wWd/4QphK+7nqEYhw6bNBgKQPLCJaXJ90O3U63
+         M75UdgB2ZzZnoV54Sng2w4lJ3vx6wPjLf/X5FeLZAwb8sa67KSt1bFO7blQ1q8UokUAo
+         +PAGUeL5EYw0+xsu6BJYL10zyV6GpHNlVEaiecF5mvbr9x97XzPHouyK2ufBfqP53EQQ
+         emr5JBnKoxj2a7Hkl/dzyC2nEX2PQGEA2ZLiF/YS6ARqShJmS65D4OW1GUgiJE3ICsi+
+         uwxQ==
+X-Gm-Message-State: APuU4Z9ub03BQdfQNKDIQ1W8intEeoc7jwmT2SdzMEJhUweDXpoZdJJS
+	nAHl+RkipkP+MFUDo6PT8GAGb8F51QT21qgpD3928IpUJcKB5zMWWWawcIzqi2z5yR15MHhTCGl
+	8ijC/BKMcih6tzt8KOmHA+2thnZwFH0G1OZJarZw4XuKOUgioeZ8SAty+XhsrxZOXYA==
+X-Gm-Gg: AZFdTZcS1NK4W4d2tly2VRYmRcG124A2TT5C3tb8QYekFQs93gnjMlNj2qt3EvpBV0a
+	Kv2xN0N7tnk42g4G8TSi7QcbPW3PoFAQ8Rgv1Q0xPE8ifJUOPDtTEHJtRWf7BKpgVgrC41gAq8M
+	4lxqR7Mz9vRi7UFOYcILVIw/GocG4wn8Fu0z9X2u84jTV84pA27uFlIXQgIcVKNAoraaHtZ53bj
+	RCHUvagTYDjXX2CRTeB+c78I8JzErbMpnql2t6AXRAIsItDlTPEz1aXMbgr9NvFiDc9CYWEeT38
+	KCqGpWi0IIUeyPZhXip1aRQsaYgNYuq+gm1TaatVNOh/9H4FkxF4iIvePzlzWFT8S430BD/8iRY
+	c4kMu4diyhpIK9zYyyccMvF0ZF6oTA01zKYv6BBQcEuZQTW36rYehn+qE6d059Jy3dHsKCGM=
+MIME-Version: 1.0
+X-Received: by 2002:a05:6808:1386:b0:574:6f37:6727 with SMTP id
+ 5614622812f47-57a06b1e099mr24697486b6e.3.1795717612627; Thu, 26 Nov 2026
+ 10:26:52 -0800 (PST)
+X-Google-Address-Confirmation: m_ofA4cxuSPszRQNlBXVxK1J_5w
+Date: Thu, 26 Nov 2026 10:26:52 -0800
+X-Gm-Features: Aa3M54oGfBLagd2wgBV6KWMluAr4R9eFqVLQNUsXiMxtFnI2wMFogqv8c-BeYNo
+Message-ID: <CAPjrv41Lq4b-Z-K7y2-WYeaWpRMO9cMf5pBxAVdC=eToWZZ4Xg@mail.gmail.com>
+Subject: =?UTF-8?Q?=28Gmail_Forwarding_confirmation_=E2=80=93_Receive_mail_from?=
+	=?UTF-8?Q?_john=2Esmith=40gmail=2Ecom?=
+From: Gmail Team <forwarding-noreply@google.com>
+To: bills@payforfriend.com
+Content-Type: text/plain; charset="UTF-8"
+
+john.smith@gmail.com has requested to automatically forward mail to your email
+address bills@payforfriend.com.
+
+To allow john.smith@gmail.com to automatically forward mail to your address,
+please click the link below to confirm the request:
+
+https://mail-settings.google.com/mail/vf-%5BANGjdJ_EXAMPLE_CONFIRM_TOKEN%5D-EXAMPLE
+
+If you click the link and it appears to be broken, please copy and paste it
+into a new browser window.
+
+Thanks for using Gmail.
+
+Sincerely,
+
+The Gmail team
+
+If you do not approve of this request, no further action is required.
+john.smith@gmail.com cannot automatically forward messages to your
+email address
+unless you confirm the request by clicking the link above. If you accidentally
+clicked the link, but you do not want to allow john.smith@gmail.com to
+automatically forward messages to your address, click this link to cancel this
+verification:
+https://mail-settings.google.com/mail/uf-%5BANGjdJ_EXAMPLE_CANCEL_TOKEN%5D-EXAMPLE
+
+To learn more about why you might have received this message, please
+visit: http://support.google.com/mail/bin/answer.py?answer=184973.
+
+Please do not respond to this message. If you'd like to contact the
+Google.com team, please log in to your account and click 'Help' at
+the top of any page. Then, click 'Contact us' along the bottom of the
+Help Centre.

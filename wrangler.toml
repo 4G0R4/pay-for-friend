@@ -1,0 +1,142 @@
+name = "pay-for-a-friend"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+
+# The dashboard must NOT be reachable at *.workers.dev: Cloudflare Access can
+# only protect hostnames in a zone you own, so leaving workers.dev enabled would
+# expose an unauthenticated copy of it and let the Cf-Access-* headers be forged.
+workers_dev = false
+
+# Event log. Create it with:  npx wrangler d1 create pay-for-a-friend
+# then paste the printed database_id here and uncomment.
+# Without it the Worker still handles mail; the dashboard shows a warning.
+[[d1_databases]]
+binding = "DB"
+database_name = "pay-for-a-friend"
+database_id = "8ca62f1f-06e7-4bd9-8964-69f8a18ad21b"
+
+# Daily cron for deferred settlement.
+#
+# Advance-notice billers (Sunrun) say "we will withdraw $X on 12/1" and send
+# nothing when the ACH lands, so the payment request is published the morning
+# AFTER the stated date, for the btc_payer to confirm in the biller's portal and
+# then pay. See src/settle/due.js.
+#
+# CRON IS UTC, and does not follow daylight saving. 17:00 UTC is 09:00 PST in
+# winter and 10:00 PDT in summer — a California morning either way.
+#
+# It must stay AFTER local midnight in UTC terms, so the Worker's UTC date is
+# the same calendar day the human is living in: midnight PST is 08:00 UTC, so
+# anything earlier than that would fire a day early and ask about a charge
+# before its stated date.
+[triggers]
+crons = ["0 17 * * *"]
+
+# Persisted logs, so a missed `wrangler tail` does not mean a lost decision.
+[observability]
+enabled = true
+
+[vars]
+# Comma-separated authserv-ids we trust to have stamped Authentication-Results.
+# MUST be the id our OWN receiving MTA writes — anything the sender authored
+# sits below it and is ignored.
+#
+# Leave empty on first deploy: every completed receipt is then HELD (fail
+# closed), and the id you need is printed as `observedAuthservId` in the logs.
+# Read it off `wrangler tail`, put it here, redeploy.
+TRUSTED_AUTHSERV_IDS = "mx.cloudflare.net"
+
+# Where to forward a human-readable copy of every inbound message.
+# MUST be a VERIFIED destination address in Email Routing, or the forward fails
+# (the failure is caught and logged as archiveError; it never loses the decision).
+ARCHIVE_TO = ""
+
+# ntfy topic URL to publish to when a message MATCHES a route. Empty disables
+# notifications entirely. Self-hosted instances work too — give the full URL.
+#
+# The topic name IS the password on ntfy.sh: anyone who knows it can read your
+# notifications and post to them. "payforfriend-test" is fine while testing;
+# use a long random topic (or a self-hosted instance with NTFY_TOKEN) for real.
+NTFY_URL = "https://ntfy.sh/payforfriend-test"
+
+# Optional bearer token, for protected or self-hosted topics.
+NTFY_TOKEN = ""
+
+# Optional review screen. LEAVE EMPTY for the one-tap flow: the notification's
+# Click target is then the `bitcoin:` URI itself, which opens the btc_payer's
+# wallet with the destination and amount prefilled.
+#
+# If this is ever set, Click points at `<base>/release/<dedupe key>` instead and
+# the wallet URI stays in the notification body only. No such screen is built;
+# the hook exists so adding one later is a config change, not a code change.
+RELEASE_BASE_URL = ""
+
+# ---------------------------------------------------------------------------
+# Bitcoin settlement
+# ---------------------------------------------------------------------------
+# Bills and their bitcoin addresses live in D1, NOT here and not in the repo.
+# Load them with scripts/add-bill.mjs. With no bill configured, every receipt is
+# classified and notified exactly as before but carries no payment request, so a
+# fresh deployment cannot ask anyone for bitcoin until a human loads addresses.
+
+# NOTE: which wallet opens on a tap is NOT configured here. The notification's
+# Click target is `bluewallet:bitcoin:…`, hardcoded in src/notify/ntfy.js, so it
+# can only open Blue Wallet — on iOS a plain `bitcoin:` link opens an
+# arbitrary one of the installed wallets, with no chooser and no setting to fix
+# it. The comment on WALLET_URI_PREFIX in that file explains why it is a
+# constant and what to change for a different wallet.
+
+# Where the BTC/USD rate comes from: `coinbase` (default) or `kraken`.
+# Whoever supplies the rate decides how much bitcoin is requested, so the rate,
+# its source and its timestamp appear in the notification and the audit row.
+# A fetch failure means no payment request — never a guessed rate.
+RATE_SOURCE = "coinbase"
+
+# Spread, in basis points (200 = 2%), and who it favours.
+#
+# The direction is a named party rather than a signed number on purpose: nobody
+# can tell from `-200` who benefits. `btc_payer` means the btc_payer parts with
+# LESS bitcoin than the spot value of the fiat; `proxy_payer` means more.
+SPREAD_BPS = "200"
+SPREAD_FAVOURS = "btc_payer"
+
+# Hard bounds on a single request, in sats. These are the backstop against a
+# mangled or manipulated rate: a price three orders of magnitude out produces a
+# refused notification instead of an absurd payment request.
+#
+# 5,000,000 sats = 0.05 BTC, far above any household bill at plausible prices.
+# 1,000 sats is above the dust threshold, below which an output is uneconomic to
+# spend and some wallets refuse it.
+MAX_SETTLEMENT_SATS = "5000000"
+MIN_SETTLEMENT_SATS = "1000"
+
+# Public base URL of this Worker, https only. REQUIRED for the mark-paid link:
+# without it a notification carries no way to confirm a payment, so reminders
+# would never stop. Must be the custom-domain hostname, not *.workers.dev.
+#
+PUBLIC_BASE_URL = "https://payforfriend.com"
+
+# How many daily reminders an unpaid payment request gets before it goes quiet
+# and is marked `expired`. Without a cap, a charge that never cleared would
+# notify every morning for ever.
+MAX_PAYMENT_REMINDERS = "14"
+
+# Require a Cloudflare Access JWT header on dashboard requests. Defence in depth
+# only — presence is checked, not the signature. The real controls are the Access
+# policy and workers_dev = false.
+#
+# NOTE: /paid/<token> is exempt by design — it must be one tap from a phone, so
+# its capability token is the authentication. See src/worker.js.
+REQUIRE_ACCESS = "1"
+
+# Diagnostic wildcard route: when set, mail from ANY sender whose body says
+# "Successfully charged you $99.99" is parsed as a test biller. Lets you exercise
+# the live pipeline without waiting for a real bill.
+#
+# Leave EMPTY in normal operation. While it is on, anyone who can email your
+# routed address can create a `trigger`. That is harmless today (a trigger only
+# logs) but MUST be turned off before the notify/settlement path exists.
+ENABLE_TEST_ROUTE = ""
+
+# Email Routing itself is configured in the Cloudflare dashboard, not here:
+# route the biller address (e.g. bills@<your-domain>) to this Worker.

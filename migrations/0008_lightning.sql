@@ -1,0 +1,23 @@
+-- Lightning as an alternative settlement rail, chosen per bill.
+--
+-- `bills.ln_address` holds a Lightning Address (LUD-16), e.g.
+-- `paulo@walletofsatoshi.com`. When set, that bill settles over Lightning and
+-- needs no on-chain address list at all; when NULL it behaves exactly as
+-- before. The two rails never mix, so a Lightning payment can never consume an
+-- on-chain address and leave the list's "spent" record lying.
+--
+-- What changes for a Lightning bill:
+--   * no pre-generated address list, so no exhaustion and no "last address"
+--     warning — a Lightning Address is one reusable identifier
+--   * no per-payment destination privacy, for the same reason
+--   * the destination is one string in this table plus whatever the provider
+--     returns, rather than a checksum-verified entry the Worker cannot mint
+--
+-- `settlements.rail` records which rail a request actually used. `address`
+-- holds the destination either way: a bech32 address on-chain, the Lightning
+-- Address over Lightning. `uri` holds the last thing sent — and for Lightning
+-- that is a BOLT11 invoice, which EXPIRES, so it is replaced on every reminder
+-- rather than being the frozen record it is on-chain. The frozen part is
+-- `sats`: one agreed figure, a fresh invoice for it each time.
+ALTER TABLE bills ADD COLUMN ln_address TEXT;
+ALTER TABLE settlements ADD COLUMN rail TEXT NOT NULL DEFAULT 'onchain';
