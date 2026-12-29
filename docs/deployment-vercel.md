@@ -1,12 +1,34 @@
-# Vercel deployment option (plan)
+# Vercel deployment option
 
 A second way to run this tool on Vercel, next to the Cloudflare deployment in
-[deployment.md](deployment.md). **This is a plan, not yet implemented.** Nothing
-in the repo but this document changes. The Cloudflare Worker stays as it is.
+[deployment.md](deployment.md). The Cloudflare Worker stays untouched.
 
 Both deployments run the same `src/` code. Vercel supplies the HTTP entry point,
 the cron trigger, a database and an inbound-mail webhook — the four things
 Cloudflare currently provides natively.
+
+## What is built now
+
+- `api/index.js` — HTTP entry point for `/`, `/paid/<token>`, `/cron/run`,
+  `/healthz` (via rewrites in `vercel.json`).
+- `api/cron.js` — daily cron, protected by `CRON_SECRET`; runs the same due
+  checks and reminders as the Worker's `scheduled()`.
+- `api/email.js` — inbound-mail webhook, protected by `EMAIL_WEBHOOK_SECRET`;
+  accepts JSON `{ from, to, rawBase64 }` and calls `handleIncomingEmail`.
+- `src/vercel/db.js` — D1-shaped adapter over the Turso HTTP pipeline API.
+- `src/vercel/env.js`, `src/vercel/http.js`, `src/vercel/cron.js`,
+  `src/vercel/email.js`, `src/vercel/secret.js` — the logic those functions use.
+- `vercel.json` — rewrites and the `0 17 * * *` cron.
+- `test/vercel.test.js` — adapter, env, HTTP, cron and webhook tests.
+
+Still to do: `scripts/add-bill.mjs` does not have a Vercel database target yet,
+so bills are loaded with the database's own SQL client for now. The inbound
+mail relay (Option A) is not in this repo yet.
+
+Vercel-only environment variables: `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`,
+`CRON_SECRET`, `EMAIL_WEBHOOK_SECRET`, `ARCHIVE_FORWARD_URL`. Leave
+`REQUIRE_ACCESS` empty on Vercel; Deployment Protection is the gate, and the
+Worker's `Cf-Access-Jwt-Assertion` check cannot pass there.
 
 ## What carries over and what must change
 

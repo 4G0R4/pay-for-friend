@@ -67,8 +67,10 @@ Cloudflare Email Routing, which takes over MX for the whole domain.
 **[docs/deployment.md](docs/deployment.md)** — one-time setup: Cloudflare Email
 Routing, the database, notifications, and putting the dashboard behind Access.
 
-**[docs/deployment-vercel.md](docs/deployment-vercel.md)** — a planned second
-deployment option on Vercel. Not built yet; the Cloudflare deployment stays.
+**[docs/deployment-vercel.md](docs/deployment-vercel.md)** — the second
+deployment option on Vercel (functions, cron, webhook and database adapter
+built; inbound relay and bill loader still to do). The Cloudflare deployment
+stays.
 
 **[docs/operations.md](docs/operations.md)** — day-to-day: getting notifications
 on your phone with the ntfy app, adding a bill and its bitcoin addresses,
@@ -108,7 +110,7 @@ mail that *isn't* a receipt, is in [AGENTS.md](AGENTS.md#adding-a-biller).
 
 ```sh
 npm install
-npm test        # 461 tests across 22 files — no network, nothing deployed
+npm test        # 480 tests across 23 files — no network, nothing deployed
 ```
 
 Pull requests are welcome, and **new biller templates most of all** — each one
