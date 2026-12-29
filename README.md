@@ -1,3 +1,5 @@
+forked from https://gitlab.com/sovereign-individuals/pay-for-friend
+
 # pay-for-a-friend
 
 A simple tool to automate paying bills with Bitcoin: Your friend's bank account 
