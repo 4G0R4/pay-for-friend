@@ -3,6 +3,9 @@
 First-time setup, start to finish. Recurring tasks are in
 [operations.md](operations.md).
 
+> This is the Cloudflare deployment. A second deployment option on Vercel is
+> planned but not built yet — see [deployment-vercel.md](deployment-vercel.md).
+
 **You need a domain of your own**, already added to Cloudflare as a zone.
 There is no shared or hosted version of this — the tool receives mail through
 Cloudflare Email Routing, which only works on a domain you control.

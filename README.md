@@ -67,6 +67,9 @@ Cloudflare Email Routing, which takes over MX for the whole domain.
 **[docs/deployment.md](docs/deployment.md)** — one-time setup: Cloudflare Email
 Routing, the database, notifications, and putting the dashboard behind Access.
 
+**[docs/deployment-vercel.md](docs/deployment-vercel.md)** — a planned second
+deployment option on Vercel. Not built yet; the Cloudflare deployment stays.
+
 **[docs/operations.md](docs/operations.md)** — day-to-day: getting notifications
 on your phone with the ntfy app, adding a bill and its bitcoin addresses,
 marking a payment paid, and replaying a receipt to see what the tool makes of
