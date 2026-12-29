@@ -21,9 +21,11 @@ Cloudflare currently provides natively.
 - `vercel.json` — rewrites and the `0 17 * * *` cron.
 - `test/vercel.test.js` — adapter, env, HTTP, cron and webhook tests.
 
-Still to do: `scripts/add-bill.mjs` does not have a Vercel database target yet,
-so bills are loaded with the database's own SQL client for now. The inbound
-mail relay (Option A) is not in this repo yet.
+Bills are loaded with `scripts/add-bill.mjs --turso` (see
+[operations.md](operations.md#load-into-the-vercelturso-database)); it reads
+`TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` from the environment and keeps the
+checksum gate and confirmation prompt. The inbound mail relay (Option A) is not
+in this repo yet.
 
 Vercel-only environment variables: `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`,
 `CRON_SECRET`, `EMAIL_WEBHOOK_SECRET`, `ARCHIVE_FORWARD_URL`. Leave
@@ -68,7 +70,7 @@ cannot pass there.
 | `wrangler.toml` `[vars]` | Vercel project environment variables | Same names, same fail-closed defaults |
 | Cloudflare Access | Vercel Deployment Protection | `/paid/<token>` must stay reachable without a login |
 | `message.forward(ARCHIVE_TO)` | Provider or relay does the archive forward | The function receives the raw bytes, it cannot SMTP them |
-| `scripts/add-bill.mjs` (`wrangler d1 execute`) | A second target in the same script | Same checksum checks and confirmation prompt |
+| `scripts/add-bill.mjs` (`wrangler d1 execute`) | `--turso` target using `TURSO_DATABASE_URL` + `TURSO_AUTH_TOKEN` | Same checksum checks and confirmation prompt |
 | `wrangler tail` | Vercel function logs | Same JSON `log(...)` lines |
 
 ## Step 1 — Database
@@ -91,8 +93,9 @@ Plan:
    purpose, not by accident.
 3. Apply `migrations/0001` … `0008` once with the database's own CLI or SQL
    endpoint. Do not edit applied migrations.
-4. Teach `scripts/add-bill.mjs` a second target (env-driven) so a human loads
-   bills and addresses the same way. Keep the checksum gate and the prompt.
+4. `scripts/add-bill.mjs --turso` loads bills and addresses into Turso the same
+   way, with the same checksum gate and confirmation prompt. It reads
+   `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` from the environment.
 
 Keep the fail-closed behaviour: no `DB` means no payment request, and the
 dashboard says why.

@@ -68,8 +68,9 @@ follows, so a human reads the statements before they run.
 
 | Flag | Effect |
 |---|---|
-| *(default)* | Writes to the **local** database, like wrangler's own default — the dangerous one is the one you ask for |
-| `--remote` | Writes to the deployed database |
+| *(default)* | Writes to the **local** D1 database, like wrangler's own default — the dangerous one is the one you ask for |
+| `--remote` | Writes to the deployed D1 database |
+| `--turso` | Writes to the remote Turso database used by Vercel. Reads `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` from the environment. Cannot be combined with `--remote` or `--local` |
 | `--append` | Add addresses to an existing bill |
 | `--ln-address` | A Lightning bill. Mutually exclusive with `--addresses` |
 | `--yes` / `-y` | Skip the prompt. Required when stdin is not a terminal, so a pipeline cannot write to production on an assumed yes |
@@ -103,6 +104,28 @@ Add more addresses later:
 ```sh
 node scripts/add-bill.mjs --remote --id scmu-john --append --addresses ./more.txt
 ```
+
+### Load into the Vercel/Turso database
+
+The Vercel deployment uses Turso. Set the database URL and token in the shell,
+then use `--turso` in place of `--remote`. The token stays in the environment,
+not in the command line.
+
+```sh
+export TURSO_DATABASE_URL='libsql://…'
+export TURSO_AUTH_TOKEN='…'
+node scripts/add-bill.mjs --turso \
+  --id scmu-john \
+  --route scmu \
+  --recipient john.smith@gmail.com \
+  --proxy Alice \
+  --btc-payer John \
+  --addresses ./addresses.txt
+```
+
+The checksum gate, SQL preview, confirmation prompt, `--append`, `--ln-address`
+and `--sql-only` work the same as for D1. The statements go to Turso's HTTP
+pipeline API. After this, unset the variables if the shell is shared.
 
 ### A Lightning bill instead
 
