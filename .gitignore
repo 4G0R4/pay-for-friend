@@ -13,3 +13,5 @@ node_modules/
 # real notifications. Keep it that way — if you need a secret locally, pass it
 # on the command line rather than putting it in a tracked file.
 
+.vercel
+.env*

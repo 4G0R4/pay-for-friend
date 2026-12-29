@@ -27,8 +27,33 @@ mail relay (Option A) is not in this repo yet.
 
 Vercel-only environment variables: `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`,
 `CRON_SECRET`, `EMAIL_WEBHOOK_SECRET`, `ARCHIVE_FORWARD_URL`. Leave
-`REQUIRE_ACCESS` empty on Vercel; Deployment Protection is the gate, and the
-Worker's `Cf-Access-Jwt-Assertion` check cannot pass there.
+`REQUIRE_ACCESS` empty on Vercel; the Worker's `Cf-Access-Jwt-Assertion` check
+cannot pass there.
+
+## Live deployment (2026-12-29)
+
+- Vercel project `pay-for-friend` (team `4g0r4s-projects`), production URL
+  `https://pay-for-friend.vercel.app`, `PUBLIC_BASE_URL` set to that URL.
+- Turso database `pay-for-friend` (group `default`, `aws-us-east-1`), all eight
+  migrations applied.
+- Production variables set: `TRUSTED_AUTHSERV_IDS=mx.cloudflare.net`,
+  `NTFY_URL=https://ntfy.sh/payforfriend-test`, `RATE_SOURCE=kraken`,
+  `SPREAD_BPS=200`, `SPREAD_FAVOURS=btc_payer`,
+  `MAX_SETTLEMENT_SATS=5000000`, `MIN_SETTLEMENT_SATS=1000`,
+  `MAX_PAYMENT_REMINDERS=14`, `PUBLIC_BASE_URL`, `TURSO_DATABASE_URL`,
+  `TURSO_AUTH_TOKEN`, `CRON_SECRET`, `EMAIL_WEBHOOK_SECRET`.
+- `RATE_SOURCE=kraken` because Coinbase returned no usable rate from the Vercel
+  function (`quoteStatus: no_rate`); Kraken returned a quote on the same
+  receipt. `wrangler.toml` still uses the default Coinbase source.
+- Empty variables (`ARCHIVE_TO`, `NTFY_TOKEN`, `RELEASE_BASE_URL`,
+  `REQUIRE_ACCESS`, `ENABLE_TEST_ROUTE`) are unset; code treats unset as empty.
+- Deployment Protection is at Vercel's default
+  (`all_except_custom_domains`): preview and generated deployment URLs need a
+  Vercel login, production alias stays public. `all` was tried and reverted —
+  it also blocks Vercel Cron and the email webhook (neither sends the bypass
+  header), and blocks `/paid/<token>` for the payer.
+- Inbound mail still needs the Option A relay; no archive inbox is set, so
+  `ARCHIVE_TO` is empty and nothing is forwarded.
 
 ## What carries over and what must change
 
@@ -155,14 +180,22 @@ Cloudflare Access does not exist here. `REQUIRE_ACCESS` checks for
 `Cf-Access-Jwt-Assertion`, which Vercel never sends, so leaving it on would make
 every dashboard request 403.
 
-Plan:
+Status: not solved by Vercel Deployment Protection alone. Vercel Authentication
+set to `all` protects every path at the edge, including `/api/cron`,
+`/api/email` and `/paid/<token>`. Vercel Cron cannot send a Protection Bypass
+header, and the payer's phone would need a Vercel login for the mark-paid link.
+`all_except_custom_domains` (Standard Protection) leaves the production alias
+public. Options: app-level auth for `/` only, or a custom domain with a
+host-level gate while keeping the `vercel.app` host for webhook, cron and paid
+links.
 
-- Enable Vercel Deployment Protection so the dashboard needs the Vercel account.
+Requirements for whichever option is chosen:
+
+- Dashboard needs a login.
 - Keep `/paid/<token>` reachable from a phone notification without a login,
-  exactly as the Cloudflare doc discusses: the token is the capability. Decide
-  how to exempt that path (a separate unprotected deployment/hostname, or let
-  protection cover it and accept one login per session), and write the choice
-  down.
+  exactly as the Cloudflare doc discusses: the token is the capability.
+- `/api/cron` and `/api/email` must stay reachable (they do their own
+  `CRON_SECRET` / `EMAIL_WEBHOOK_SECRET` checks).
 - Do not disable protection on the whole production deployment to get `/paid/`
   working.
 
@@ -189,20 +222,29 @@ time and test `/healthz` before sending real mail.
 
 ## Verification checklist
 
-- [ ] Database created; all eight migrations applied; dashboard lists rows
-- [ ] `GET /healthz` returns `ok`
-- [ ] Dashboard is protected; unknown `/paid/<token>` returns 404
-- [ ] One receipt replayed through the deployed webhook shows the right
-      `observedAuthservId` in the logs
+- [x] Database created; all eight migrations applied; dashboard lists rows
+- [x] `GET /healthz` returns `ok`
+- [ ] Dashboard is protected; unknown `/paid/<token>` returns 404 — unknown
+      `/paid/` returns 404, but the production dashboard is public under
+      Standard Protection (see Step 5)
+- [x] One receipt replayed through the deployed webhook shows the right
+      `observedAuthservId` in the logs (`mx.google.com` on the SCMU fixture,
+      held as `untrusted_authserv_id` because `TRUSTED_AUTHSERV_IDS` is
+      `mx.cloudflare.net`)
 - [ ] `TRUSTED_AUTHSERV_IDS` set from that observation; a real receipt reaches
-      `trigger`
-- [ ] `ARCHIVE_TO` copy arrives
-- [ ] `/api/cron` rejects a request without `CRON_SECRET`
-- [ ] A test bill on the `test` route produces a notification, then is
-      deactivated
-- [ ] `PUBLIC_BASE_URL` set; mark-paid link opens and marks the settlement paid
-- [ ] `ENABLE_TEST_ROUTE` empty
-- [ ] `npm test` still passes (`test/invariants.test.js` is the specification)
+      `trigger` — needs the inbound relay and live biller mail
+- [ ] `ARCHIVE_TO` copy arrives — needs the inbound relay and archive inbox
+- [x] `/api/cron` rejects a request without `CRON_SECRET` (401) and accepts it
+      with the secret (200)
+- [x] A test bill on the `test` route produces a notification, then is
+      deactivated (`test-me` bill set `active=0`, `ENABLE_TEST_ROUTE` removed
+      and redeployed)
+- [x] `PUBLIC_BASE_URL` set; mark-paid link opens and marks the settlement paid
+      (`status=paid` in `settlements`)
+- [x] `ENABLE_TEST_ROUTE` empty
+- [ ] `npm test` still passes — `test/invariants.test.js` and
+      `test/vercel.test.js` pass; the rest of `npm test` has pre-existing
+      `node:sqlite` placeholder failures on Node 22.17 in this environment
 
 ## Open decisions before building
 
