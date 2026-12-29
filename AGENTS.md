@@ -151,7 +151,7 @@ silently swallows a real payment.
 ## Testing
 
 ```sh
-npm test        # 23 files, 480 tests
+npm test        # 23 files, 481 tests
 ```
 
 - `test/invariants.test.js` is the structural specification. Read it before

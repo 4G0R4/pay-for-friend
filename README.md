@@ -110,7 +110,7 @@ mail that *isn't* a receipt, is in [AGENTS.md](AGENTS.md#adding-a-biller).
 
 ```sh
 npm install
-npm test        # 480 tests across 23 files — no network, nothing deployed
+npm test        # 481 tests across 23 files — no network, nothing deployed
 ```
 
 Pull requests are welcome, and **new biller templates most of all** — each one

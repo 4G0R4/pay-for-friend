@@ -112,6 +112,10 @@ export async function handleEmailWebhook(request, env = {}, deps = {}) {
 
   const result = await handleIncomingEmail(message, env, {
     ...deps,
+    // Same JSON log line as the Cloudflare email() handler, so
+    // observedAuthservId and the rest of the ingest summary appear in Vercel's
+    // function logs even when no logger is injected.
+    log: deps.log || ((event, detail) => console.log(JSON.stringify({ event, detail }))),
     events: deps.events || { append: (r) => appendEvent(env.DB ?? null, r, env) },
   });
 

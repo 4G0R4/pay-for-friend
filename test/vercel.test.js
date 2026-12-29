@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import {
   createD1OverHttp,
   createDbFromEnv,
@@ -511,5 +511,34 @@ describeSql('Vercel inbound-mail webhook', () => {
     expect(body.outcome).toBe('trigger');
     expect(body.archived).toBe(false);
     expect(body.archiveError).toBe('archive_forward_unavailable');
+  });
+
+  it('logs the ingest summary by default, including observedAuthservId', async () => {
+    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+    try {
+      const res = await handleEmailWebhook(
+        emailRequest({ Authorization: 'Bearer hook-secret' }),
+        {
+          EMAIL_WEBHOOK_SECRET: 'hook-secret',
+          TRUSTED_AUTHSERV_IDS: 'mx.google.com',
+        },
+      );
+      expect(res.status).toBe(200);
+
+      const ingestLine = logSpy.mock.calls
+        .map(([arg]) => {
+          try {
+            return JSON.parse(arg);
+          } catch {
+            return null;
+          }
+        })
+        .find((entry) => entry?.event === 'ingest');
+      expect(ingestLine).toBeTruthy();
+      expect(ingestLine.detail.observedAuthservId).toBe('mx.google.com');
+      expect(ingestLine.detail.outcome).toBe('trigger');
+    } finally {
+      logSpy.mockRestore();
+    }
   });
 });
